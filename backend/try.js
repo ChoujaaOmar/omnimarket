@@ -1,0 +1,5 @@
+const jwt = require("jsonwebtoken")
+
+
+const d = jwt.decode("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YTM5NzcyNTgxNjQ4YzFmMDRlOGIwYjEiLCJyb2xlIjoiYWRtaW4iLCJlbWFpbCI6ImNob3VqYWFvbWFyMjUzMzgyQGdtYWlsLmNvbSIsImlhdCI6MTc4MjE1MDk1MCwiZXhwIjoxNzgyMTU0NTUwfQ.km9zvpHskeegf8ZggWkSrMkkqvoti_pBtSOpSdiT7MU");
+console.log(d)

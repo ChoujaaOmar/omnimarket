@@ -38,8 +38,12 @@ app.post("/api/register", async (req, res) => {
             const newUser = new User({ username, email });
             user = await User.register(newUser, password);
 
-          
-            req.session.token = jwt.token(user.id, "adim", email, user.salt);
+            req.session.token = jwt.token(
+                user.id,
+                user.role,
+                user.email,
+                user.id,
+            );
             return res.json({ message: "done" });
         }
         if (users.length > 1) {
@@ -50,13 +54,36 @@ app.post("/api/register", async (req, res) => {
         const takenField = users[0].email === email ? "email" : "username";
         return res.json({ message: `the ${takenField} exist` });
     } catch (err) {
-        return res.json({ message: "erroror"  });
+        return res.json({ message: "erroror" });
     }
 });
-app.post("/api/login", (req, res) => {
-    res.json({ message: "Hello from the login!" });
+app.post(
+    "/api/login",
+    passport.authenticate("local", { failureRedirect: "/api/error" }),
+    async (req, res) => {
+        const { username } = req.body;
+        const user = await User.findOne({ username }).exec();
+
+        req.session.token = jwt.token(user.id, user.role, user.email, user.id);
+
+        res.json({
+            message: "seccussfully login!",
+            user: {
+                email: user.email,
+                username: user.username,
+                role: user.role,
+            },
+        });
+    },
+);
+app.get("/api/error", (req, res) => {
+    res.json({ message: "the user isn't valide", user: null });
 });
 
+app.post("/api/logout", (req, res) => {
+    req.session.destroy();
+    res.json({ message: "done logout it" });
+});
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });

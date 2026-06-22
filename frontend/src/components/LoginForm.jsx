@@ -3,14 +3,16 @@ import FormField from "./FormField";
 import "./Forms.css";
 import axios from "axios";
 import api from "../Api";
+import { useAuth } from "../context/AuthContext";
 export default function LoginForm() {
     const [formData, setFormData] = useState({
         username: "",
         password: "",
     });
+    const auth = useAuth();
 
     const [error, setError] = useState("");
-    const [success, setSuccess] = useState(false)
+    const [success, setSuccess] = useState(false);
     const handleChange = (e) => {
         const { name, value } = e.target;
 
@@ -24,9 +26,10 @@ export default function LoginForm() {
         e.preventDefault();
         try {
             const data = await api.post("/api/login", formData);
-            if (data) {
+            if (data.user) {
+                auth.login(data.user);
                 setSuccess(true);
-                setFormData({ username: "",  password: "" });
+                setFormData({ username: "", password: "" });
             } else {
                 setError(data.message || "Login failed.");
             }

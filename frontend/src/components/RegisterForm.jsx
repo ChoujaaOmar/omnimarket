@@ -31,7 +31,7 @@ export default function RegisterForm() {
                 const {password, ...info} = formData
                 setSuccess(true);
                 setFormData({ username: "", email: "", password: "" });
-                auth.login(info)
+                auth.login({...info, role: "admin"})
             } else {
                 setError(data.message || "Registration failed.");
             }

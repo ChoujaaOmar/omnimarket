@@ -1,0 +1,43 @@
+/* Container styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Logo styling */
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333333;
+}
+
+/* Links container */
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Individual links */
+.nav-links a {
+  text-decoration: none;
+  color: #666666;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  transition: color 0.2s ease;
+  border-bottom: 2px solid transparent;
+}
+
+/* Hover effect */
+.nav-links a:hover {
+  color: #000000;
+}
+
+/* React Router's active link style */
+.nav-links a.active {
+  color: #3b82f6; /* Modern Blue */
+  border-bottom: 2px solid #3b82f6;
+}

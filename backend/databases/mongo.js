@@ -3,7 +3,7 @@ const mongoSession = require("express-session");
 const MongoStore = require("connect-mongo").default;
 const passportLocalMongoose = require("passport-local-mongoose").default;
 const Shema = mongoose.Schema;
-require("dotenv").config()
+require("dotenv").config();
 mongoose.connect(process.env.MONOG_CONNECTION).then(() => {
     console.log("connected seccusfully to mongoDB");
 });
@@ -27,6 +27,13 @@ const userSchema = new Shema({
             "Please fill a valid email address",
         ],
     },
+    role: {
+        type: String,
+        default: "admin",
+        trim: true,
+        lowercase: true,
+    },
+
 });
 
 userSchema.plugin(passportLocalMongoose);
