@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 3000;
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const jwt = require("./authentication/jwt");
-
+const postgres = require("./databases/pg");
 // require("dotenv").config();
 
 app.use(
@@ -84,6 +84,11 @@ app.post("/api/logout", (req, res) => {
     req.session.destroy();
     res.json({ message: "done logout it" });
 });
+app.get("/api/products", async (req, res) => {
+    const results = await postgres.query("SELECT * FROM products");
+    res.json({ products: results.rows });
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });

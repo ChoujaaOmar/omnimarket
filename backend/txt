@@ -1,0 +1,82 @@
+-- 1. DROP EXISTING TABLES (Ensures a clean slate if you run this multiple times)
+DROP TABLE IF EXISTS products CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+
+-- 2. CREATE TABLES
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    role VARCHAR(20) DEFAULT 'buyer'
+);
+
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(150) NOT NULL,
+    price NUMERIC(10, 2) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    vendor_id INT REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 3. INSERT USERS & VENDORS
+-- This establishes IDs 1 and 2 as buyers, and 3 and 4 as vendors.
+INSERT INTO users (name, email, role) VALUES
+('Alice Johnson', 'alice@buyer.com', 'buyer'),
+('Bob Smith', 'bob@buyer.com', 'buyer'),
+('Tech HQ Vendor', 'techhq@vendor.com', 'vendor'),   -- Assigned ID 3
+('FitLife Vendor', 'fitlife@vendor.com', 'vendor');    -- Assigned ID 4
+
+-- 4. INSERT 50 PRODUCTS
+-- Products 1-25 are assigned to Vendor 3 (Tech/Office)
+-- Products 26-50 are assigned to Vendor 4 (Fitness/Home)
+INSERT INTO products (title, price, category, vendor_id) VALUES
+('Mechanical Keyboard (Blue Switches)', 89.99, 'Electronics', 3),
+('Ergonomic Wireless Mouse', 49.99, 'Electronics', 3),
+('UltraWide 34-inch Monitor', 349.99, 'Electronics', 3),
+('Dual Monitor Desk Mount', 45.50, 'Office', 3),
+('4K Webcam with Microphone', 69.99, 'Electronics', 3),
+('Noise-Canceling Headphones', 129.99, 'Electronics', 3),
+('USB-C Multi-Port Hub (8-in-1)', 34.99, 'Electronics', 3),
+('RGB Gaming Mouse Pad (XL)', 22.99, 'Electronics', 3),
+('Smart LED Desk Lamp', 39.99, 'Office', 3),
+('Height-Adjustable Standing Desk', 299.99, 'Office', 3),
+('Memory Foam Lumbar Support', 27.50, 'Office', 3),
+('Portable 1TB External SSD', 109.99, 'Electronics', 3),
+('Heavy-Duty Cable Management Tray', 19.95, 'Office', 3),
+('Studio Condenser USB Mic', 79.99, 'Electronics', 3),
+('Wireless Charging Station 3-in-1', 24.99, 'Electronics', 3),
+('Laptop Cooling Pad', 29.99, 'Electronics', 3),
+('Privacy Screen Filter 15.6"', 21.50, 'Office', 3),
+('Bluetooth Desktop Speakers', 54.99, 'Electronics', 3),
+('Graphic Drawing Tablet', 85.00, 'Electronics', 3),
+('Vertical Ergonomic Mouse', 38.99, 'Electronics', 3),
+('Under-Desk Foot Rest', 25.00, 'Office', 3),
+('Unmanaged 8-Port Gigabit Switch', 19.99, 'Electronics', 3),
+('Wi-Fi 6 Range Extender', 44.99, 'Electronics', 3),
+('Monitor Light Bar', 42.00, 'Office', 3),
+('Leather Desk Mat Protector', 18.99, 'Office', 3),
+('Adjustable Dumbbell Set (50lbs)', 219.99, 'Fitness', 4),
+('Premium Yoga Mat (Non-Slip)', 35.00, 'Fitness', 4),
+('Resistance Bands Set (5 Pack)', 14.99, 'Fitness', 4),
+('High-Speed Foam Roller', 22.50, 'Fitness', 4),
+('Stainless Steel Insulated Bottle', 19.99, 'Fitness', 4),
+('Digital Fitness Smart Scale', 29.99, 'Fitness', 4),
+('Deep Tissue Massage Gun', 89.99, 'Fitness', 4),
+('Pull-Up Bar for Doorway', 32.99, 'Fitness', 4),
+('Running Waist Pack Belt', 11.95, 'Fitness', 4),
+('Breathable Wrist Wraps', 9.99, 'Fitness', 4),
+('Air Purifier for Home', 119.99, 'Home', 4),
+('Electric Gooseneck Kettle', 45.00, 'Home', 4),
+('Memory Foam Bed Pillow', 34.99, 'Home', 4),
+('Automatic Soap Dispenser', 17.99, 'Home', 4),
+('Digital Kitchen Food Scale', 12.99, 'Home', 4),
+('Handheld Garment Steamer', 28.50, 'Home', 4),
+('Smart Wi-Fi Plug (4 Pack)', 26.99, 'Home', 4),
+('Magnetic Knife Strip', 15.99, 'Home', 4),
+('Cold Brew Coffee Maker', 23.99, 'Home', 4),
+('Reusable Silicone Food Bags', 16.50, 'Home', 4),
+('LED Light Strips 32.8ft', 19.98, 'Home', 4),
+('Ceramic Nonstick Skillet', 39.99, 'Home', 4),
+('Adjustable Tablet Stand', 13.99, 'Office', 4),
+('Microfiber Cleaning Cloths (24pc)', 12.50, 'Home', 4),
+('Collapsible Storage Bins (3pc)', 21.99, 'Home', 4);
