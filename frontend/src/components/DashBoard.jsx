@@ -1,34 +1,37 @@
 import React from "react";
-import "./HomePage.css";
 import { useAuth } from "../context/AuthContext";
-import LoginForm from "./LogoutForm";
+import "./Dashboard.css";
 
-export default function HomePage() {
+export default function Dashboard() {
     const { user } = useAuth();
-  
+
     return (
         <>
             {user && (
-                <div className="home-container">
-                    <main className="majin-content">
-                        <header className="main-header">
+                <div className="dashboard-container">
+                    <main className="dashboard-content">
+                        <header className="dashboard-header">
                             <h1 className="welcome-title">
-                                Welcome to Your Dashboard {user?.username}
+                                Welcome to Your Dashboard, {user.username}
                             </h1>
                             <p className="subtitle">
                                 Your registration was successful. Welcome to
-                                your new dashboard.
+                                your main control panel.
                             </p>
                         </header>
+
                         <section className="dashboard-grid">
                             <div className="card text-card">
                                 <h3>Account Status</h3>
-                                <p className="status-badge">Active Verified</p>
+                                <span className="status-badge">
+                                    Active Verified
+                                </span>
                                 <p className="card-detail">
                                     Registered Email:{" "}
-                                    <strong>{user?.email}</strong>
+                                    <strong>{user.email}</strong>
                                 </p>
                             </div>
+
                             <div className="card">
                                 <h3>Getting Started</h3>
                                 <p>
@@ -37,8 +40,9 @@ export default function HomePage() {
                                     preferences.
                                 </p>
                             </div>
+
                             <div className="card">
-                                <h3>Recent Activities</h3>
+                                <h3>Recent Activity</h3>
                                 <p className="placeholder-text">
                                     No recent activity logs found. Start
                                     exploring!
