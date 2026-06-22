@@ -5,7 +5,6 @@ import axios from "axios";
 import api from "../Api";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { NavLink } from "react-router-dom";
 export default function LoginForm() {
     const [formData, setFormData] = useState({
         username: "",
@@ -78,7 +77,7 @@ export default function LoginForm() {
                 </button>
                
             </form>
-                    <NavLink to="/register">Register</NavLink>
+      
         </div>
     );
 }
