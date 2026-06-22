@@ -4,13 +4,15 @@ import "./Forms.css";
 import axios from "axios";
 import api from "../Api";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 export default function LoginForm() {
     const [formData, setFormData] = useState({
         username: "",
         password: "",
     });
     const auth = useAuth();
-
+    const navigate = useNavigate();
     const [error, setError] = useState("");
     const [success, setSuccess] = useState(false);
     const handleChange = (e) => {
@@ -30,6 +32,7 @@ export default function LoginForm() {
                 auth.login(data.user);
                 setSuccess(true);
                 setFormData({ username: "", password: "" });
+                navigate("/");
             } else {
                 setError(data.message || "Login failed.");
             }
@@ -73,7 +76,9 @@ export default function LoginForm() {
                 <button type="submit" className="form-button">
                     Login
                 </button>
+               
             </form>
+                    <NavLink to="/register">Register</NavLink>
         </div>
     );
 }

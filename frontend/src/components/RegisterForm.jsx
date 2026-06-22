@@ -4,13 +4,16 @@ import FormField from "./FormField";
 import "./Forms.css";
 import axios from "axios";
 import api from "../Api";
+import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 export default function RegisterForm() {
     const [formData, setFormData] = useState({
         username: "",
         email: "",
         password: "",
     });
-    const auth = useAuth()
+    const navigate = useNavigate();
+    const auth = useAuth();
     const [error, setError] = useState("");
     const [success, setSuccess] = useState(false);
 
@@ -28,10 +31,11 @@ export default function RegisterForm() {
         try {
             const data = await api.post("/api/register", formData);
             if (data && data.message === "done") {
-                const {password, ...info} = formData
+                const { password, ...info } = formData;
                 setSuccess(true);
                 setFormData({ username: "", email: "", password: "" });
-                auth.login({...info, role: "admin"})
+                auth.login({ ...info, role: "admin" });
+                navigate("/");
             } else {
                 setError(data.message || "Registration failed.");
             }
@@ -88,7 +92,9 @@ export default function RegisterForm() {
                 <button type="submit" className="form-button">
                     Register User
                 </button>
+          
             </form>
+                    <NavLink to="/login">Login</NavLink>
         </div>
     );
 }
