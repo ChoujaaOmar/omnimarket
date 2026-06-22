@@ -40,6 +40,7 @@ app.post("/api/register", async (req, res) => {
 
             req.session.token = jwt.token(
                 user.id,
+                user.username,
                 user.role,
                 user.email,
                 user.id,
@@ -64,7 +65,13 @@ app.post(
         const { username } = req.body;
         const user = await User.findOne({ username }).exec();
 
-        req.session.token = jwt.token(user.id, user.role, user.email, user.id);
+        req.session.token = jwt.token(
+            user.id,
+            user.username,
+            user.role,
+            user.email,
+            user.id,
+        );
 
         res.json({
             message: "seccussfully login!",
@@ -85,8 +92,15 @@ app.post("/api/logout", (req, res) => {
     res.json({ message: "done logout it" });
 });
 app.get("/api/products", async (req, res) => {
-    const results = await postgres.query("SELECT * FROM products");
-    res.json({ products: results.rows });
+    const token = req.session.token;
+    const verify = jwt.verify(token);
+
+    if (verify.isValide) {
+        const results = await postgres.query("SELECT * FROM products");
+        res.json({ products: results.rows });
+    } else {
+        res.json({ products: [] });
+    }
 });
 
 app.listen(PORT, () => {

@@ -3,6 +3,7 @@ import "./Navbar.css"; // Import the CSS file
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import LogoutBtn from "./Logoutbtn"
 export default function Navbar() {
     const { user } = useAuth();
     const navigate = useNavigate();
@@ -24,7 +25,7 @@ export default function Navbar() {
                     Home
                 </NavLink>
                 {user ? (
-                    <NavLink to="/logout">Logout</NavLink>
+                    <LogoutBtn/>
                 ) : (
                     <NavLink to="/login">login</NavLink>
                 )}

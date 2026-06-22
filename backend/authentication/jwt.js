@@ -4,10 +4,12 @@ require("dotenv").config()
 class Jwt {
     constructor(secret){
         this.secret = secret
+        
     }
-     token(sub, role = "admin", email, tokenID) {
+     token(sub, username, role = "admin", email, tokenID) {
         const payload = {
             sub, //(User ID)
+            username,
             role, // Private claim
             email, // Private claim
         };
@@ -29,6 +31,7 @@ class Jwt {
             return { isValide: false, result: error.message };
         }
     }
+    
 }
 
 

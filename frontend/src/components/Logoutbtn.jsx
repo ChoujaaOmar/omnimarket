@@ -6,7 +6,7 @@ import "./Forms.css";
 import axios from "axios";
 import api from "../Api";
 import { useAuth } from "../context/AuthContext";
-export default function LoginForm() {
+export default function LogoutBtn() {
     const auth = useAuth();
 
     const [error, setError] = useState("");
@@ -26,20 +26,8 @@ export default function LoginForm() {
     };
 
     return (
-        <div className="form-container">
-            <h2 className="form-title">logout</h2>
-
-            {error && <div className="alert alert-error">{error}</div>}
-
-            {auth.user ? (
-                <form onSubmit={handleSubmit} className="form">
-                    <button type="submit" className="form-button">
-                        logout
-                    </button>
-                </form>
-            ) : (
-                <Link to="/">Home</Link>
-            )}
-        </div>
+        <a  id="logoutBtn" onClick={handleSubmit} >
+            logout
+        </a>
     );
 }

@@ -1,11 +1,10 @@
 import React, { useState } from "react";
-import { useAuth } from "../context/AuthContext";
 import FormField from "./FormField";
-import "./Forms.css";
-import axios from "axios";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate, NavLink } from "react-router-dom";
 import api from "../Api";
-import { useNavigate } from "react-router-dom";
-import { NavLink } from "react-router-dom";
+import "./Forms.css"; // Uses the exact same unified stylesheet
+
 export default function RegisterForm() {
     const [formData, setFormData] = useState({
         username: "",
@@ -19,7 +18,6 @@ export default function RegisterForm() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-
         setFormData((prevData) => ({
             ...prevData,
             [name]: value,
@@ -28,6 +26,7 @@ export default function RegisterForm() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setError(""); // Clear previous errors
         try {
             const data = await api.post("/api/register", formData);
             if (data && data.message === "done") {
@@ -40,61 +39,70 @@ export default function RegisterForm() {
                 setError(data.message || "Registration failed.");
             }
         } catch (err) {
-            setError("Server error. Could not connect to the database." + err);
+            setError("Server error. Could not connect to the database.");
         }
     };
 
     return (
-        <div className="form-container">
-            <h2 className="form-title">Create an Account</h2>
+        <div className="auth-page-wrapper">
+            <div className="form-container">
+                <h2 className="form-title">Create an Account</h2>
+                <p className="form-subtitle">
+                    Join us today! Please fill in your details.
+                </p>
 
-            {error && <div className="alert alert-error">{error}</div>}
-            {success && (
-                <div className="alert alert-success">
-                    Account registered successfully!
+                {error && <div className="alert alert-error">{error}</div>}
+                {success && (
+                    <div className="alert alert-success">
+                        Account registered successfully!
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="form-element">
+                    <FormField
+                        id="username"
+                        name="username"
+                        label="Username"
+                        value={formData.username}
+                        onChange={handleChange}
+                        placeholder="Enter your username"
+                        required
+                    />
+
+                    <FormField
+                        id="email"
+                        name="email"
+                        label="Email Address"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="Enter your email"
+                        required
+                    />
+
+                    <FormField
+                        id="password"
+                        name="password"
+                        label="Password"
+                        type="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        placeholder="Create a password"
+                        required
+                    />
+
+                    <button type="submit" className="form-button">
+                        Register User
+                    </button>
+                </form>
+
+                <div className="form-footer">
+                    <span>Already have an account? </span>
+                    <NavLink to="/login" className="form-link">
+                        Login
+                    </NavLink>
                 </div>
-            )}
-            <form onSubmit={handleSubmit} className="form">
-                <FormField
-                    id="username"
-                    name="username"
-                    label="Username"
-                    value={formData.username}
-                    onChange={handleChange}
-                    placeholder="Enter your username"
-                    required
-                ></FormField>
-
-                <FormField
-                    id="email"
-                    name="email"
-                    label="Email Address"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Enter your email"
-                    required
-                >
-                    {" "}
-                </FormField>
-
-                <FormField
-                    id="password"
-                    name="password"
-                    label="Password"
-                    type="text"
-                    value={formData.password}
-                    onChange={handleChange}
-                    placeholder="Create a password"
-                    required
-                ></FormField>
-
-                <button type="submit" className="form-button">
-                    Register User
-                </button>
-          
-            </form>
-                    <NavLink to="/login">Login</NavLink>
+            </div>
         </div>
     );
 }
