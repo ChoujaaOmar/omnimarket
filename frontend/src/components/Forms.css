@@ -1,159 +1,163 @@
-/* Custom Design Properties */
-:root {
-    --primary: #3498db;
-    --primary-hover: #2980b9;
-    --bg-page: #f8fafc;
-    --bg-card: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --border: #cbd5e1;
-    --border-focus: #3498db;
-    --error-bg: #fef2f2;
-    --error-text: #b91c1c;
-    --success-bg: #f0fdf4;
-    --success-text: #16a34a;
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
-
-    /* 🎛️ HEIGHT & SPACING CONTROLS - ADJUST THESE TO CHANGE HEIGHT */
-    --form-padding-vertical: 1.5rem;   /* Reduced from 2.5rem to shrink height */
-    --form-padding-horizontal: 2rem;
-    --field-gap: 0.85rem;              /* Space between input fields */
-    --input-padding-vertical: 0.6rem;  /* Height inside the input boxes */
-    --title-margin-bottom: 0.25rem;    /* Space under the main heading */
-    --subtitle-margin-bottom: 1.25rem; /* Space under the subtitle text */
-}
-
-/* Page alignment container */
+/* Page alignment container wrapper mesh background */
 .auth-page-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 80vh;
-    background-color: var(--bg-page);
+    min-height: calc(100vh - 70px); /* Seamless dynamic clearance from navbar */
+    background-color: var(--form-bg-page);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 1.5rem;
+    box-sizing: border-box;
 }
 
-/* Shared Card Structural Design */
+/* Elegant High-End Structural Card Shell */
 .form-container {
-    background: var(--bg-card);
+    background: var(--form-bg-card);
     width: 100%;
-    max-width: 420px;
-    /* Uses variables for dynamic padding control */
-    padding: var(--form-padding-vertical) var(--form-padding-horizontal);
+    max-width: 440px;
+    padding: var(--form-form-padding-vertical) var(--form-form-padding-horizontal);
     border-radius: 16px;
-    box-shadow: var(--shadow);
-    border: 1px solid #f1f5f9;
+    box-shadow: var(--form-shadow);
+    border: 1px solid var(--form-border);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Typography elements */
 .form-title {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin: 0 0 var(--title-margin-bottom) 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--form-text-main);
+    margin: 0 0 var(--form-title-margin-bottom) 0;
     text-align: center;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.75px;
 }
 
 .form-subtitle {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin: 0 0 var(--subtitle-margin-bottom) 0;
+    font-size: 0.925rem;
+    color: var(--form-text-muted);
+    margin: 0 0 var(--form-subtitle-margin-bottom) 0;
     text-align: center;
+    line-height: 1.5;
 }
 
 .form-element {
     display: flex;
     flex-direction: column;
-    gap: var(--field-gap); /* Controls space between fields */
+    gap: var(--form-field-gap); 
 }
 
-/* System Alerts */
+/* Unified System Feedback Alerts */
 .alert {
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    margin-bottom: 1rem;
+    padding: 0.75rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
     font-weight: 500;
+    line-height: 1.4;
+    border: 1px solid transparent;
+    animation: fadeInForm 0.3s ease;
 }
 
 .alert-error {
-    background-color: var(--error-bg);
-    color: var(--error-text);
-    border: 1px solid #fca5a5;
+    background-color: var(--form-error-bg);
+    color: var(--form-error-text);
+    border-color: hsla(0, 85%, 70%, 0.15);
 }
 
 .alert-success {
-    background-color: var(--success-bg);
-    color: var(--success-text);
-    border: 1px solid #86efac;
+    background-color: var(--form-success-bg);
+    color: var(--form-success-text);
+    border-color: hsla(174, 75%, 65%, 0.15);
 }
 
-/* Target elements inside FormField structurally */
+/* Target labels structurally inside fields */
 .form-element label {
     display: block;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: var(--text-main);
-    margin-bottom: 0.35rem;
+    color: var(--form-text-main);
+    margin-bottom: 0.45rem;
+    letter-spacing: -0.1px;
 }
 
+/* Core Dark Web Input Boxes fields */
 .form-element input {
     width: 100%;
-    /* Uses variables for vertical size control */
-    padding: var(--input-padding-vertical) 0.85rem;
-    font-size: 0.9rem;
-    background-color: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text-main);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    padding: var(--form-input-padding-vertical) 1rem;
+    font-size: 0.925rem;
+    font-family: inherit;
+    background-color: var(--form-input-bg);
+    border: 1px solid var(--form-input-border);
+    border-radius: 10px;
+    color: var(--form-text-main);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     box-sizing: border-box;
 }
 
-.form-element input:focus {
-    outline: none;
-    border-color: var(--border-focus);
-    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.15);
+.form-element input::placeholder {
+    color: hsl(215, 14%, 40%);
 }
 
-/* Action Button */
+/* Micro-interactive Focus State Glows */
+.form-element input:focus {
+    outline: none;
+    border-color: var(--form-border-focus);
+    background-color: var(--form-bg-card);
+    box-shadow: 0 0 0 4px var(--form-focus-glow);
+}
+
+/* Action Execution Button */
 .form-button {
     width: 100%;
-    padding: var(--input-padding-vertical);
+    padding: calc(var(--form-input-padding-vertical) + 0.1rem);
     font-size: 0.95rem;
+    font-family: inherit;
     font-weight: 600;
-    color: #fff;
-    background-color: var(--primary);
+    color: hsl(210, 40%, 98%);
+    background-color: var(--form-primary);
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    margin-top: 0.25rem;
-    transition: background-color 0.15s ease;
+    margin-top: 0.5rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px hsla(243, 100%, 70%, 0.25);
 }
 
 .form-button:hover {
-    background-color: var(--primary-hover);
+    background-color: var(--form-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px hsla(243, 100%, 70%, 0.35);
 }
 
-/* Navigation & Redirection Links */
+.form-button:active {
+    transform: translateY(0);
+}
+
+/* Card Redirection Footer Layout Links */
 .form-footer {
-    margin-top: 1.25rem;
+    margin-top: 1.75rem;
     text-align: center;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    border-top: 1px solid #f1f5f9;
-    padding-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--form-text-muted);
+    border-top: 1px solid var(--form-border);
+    padding-top: 1.25rem;
 }
 
 .form-link {
-    color: var(--primary);
+    color: var(--form-primary-hover);
     text-decoration: none;
-    font-weight: 600;
-    transition: color 0.15s ease;
+    font-weight: 700;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    transition: all 0.15s ease;
 }
 
 .form-link:hover {
-    color: var(--primary-hover);
-    text-decoration: underline;
+    color: hsl(242, 100%, 82%);
+    background-color: hsla(243, 100%, 70%, 0.1);
+}
+
+@keyframes fadeInForm {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
 }

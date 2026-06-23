@@ -1,0 +1,134 @@
+:root {
+/* home */
+   
+   /* 🏠 HOME GRID & MARKETPLACE PROPERTIES */
+    --home-bg-page: hsl(222, 25%, 10%);          /* Full page dark structural layer */
+    --home-bg-card: hsl(223, 20%, 14%);          /* Standard unselected product card layer */
+    --home-bg-card-selected: hsl(221, 22%, 18%); /* Elevated selected card depth state */
+    --home-border-color: hsl(217, 16%, 20%);     /* Clean baseline hairline divider */
+    --home-border-selected: hsl(174, 75%, 44%);   /* Glowing Electric Teal edge for active items */
+
+    /* 📄 MARKETPLACE TYPOGRAPHY CORES */
+    --home-text-main: hsl(210, 40%, 96%);        /* High-contrast bright header reading text */
+    --home-text-muted: hsl(215, 18%, 62%);       /* Secondary category subtext metadata */
+
+    /* ⚡ ACCENT CONTROLS & HIGHLIGHTS */
+    --home-primary-color: hsl(38, 92%, 50%);     /* Amber Gold for special control actions */
+    --home-primary-hover: hsl(22, 100%, 41%);     
+    --home-success-color: hsl(174, 75%, 44%);    /* Electric Teal main action callouts */
+    --home-success-hover: hsl(174, 85%, 36%);    
+    --home-success-bg: hsla(174, 75%, 44%, 0.1);  /* Translucent backdrop fill for selected state badges */
+
+    /* 🚨 ALERTS */
+    --home-alert-bg: hsl(28, 65%, 12%);          /* Burnt amber warning fill layout */
+    --home-alert-text: hsl(28, 90%, 65%);        
+
+    /* 📈 UX TRANSITIONS & VISUAL EFFECTS */
+    --home-radius: 14px;
+    --home-shadow-sm: 0 4px 12px -2px hsla(222, 25%, 4%, 0.5);
+    --home-shadow-lg: 0 20px 30px -10px hsla(222, 25%, 2%, 0.7);
+    --home-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+
+
+
+    /* form */
+   /* 📝 FORM SYSTEM PROPERTIES */
+    --form-bg-page: hsl(222, 25%, 10%);          /* Matches master dark page canvas */
+    --form-bg-card: hsl(223, 20%, 14%);          /* Distinct card background layer */
+    --form-border: hsl(217, 16%, 22%);           /* High-end hairline outer card edges */
+    --form-input-bg: hsl(224, 24%, 10%);         /* Deep sunken input panel surfaces */
+    --form-input-border: hsl(217, 16%, 25%);     
+    
+    /* 🔥 HIGHLIGHT ACCENTS */
+    --form-primary: hsl(243, 100%, 70%);         /* Electric Indigo key color matching Navbar */
+    --form-primary-hover: hsl(242, 100%, 76%);   
+    --form-border-focus: hsl(243, 100%, 70%);    
+    --form-focus-glow: hsla(243, 100%, 70%, 0.15);
+
+    /* 📄 TEXT ELEMENTS */
+    --form-text-main: hsl(210, 40%, 96%);        /* Ultra bright slate gray */
+    --form-text-muted: hsl(215, 18%, 62%);       /* Balanced secondary subtexts */
+
+    /* 🚨 STATUS RESPONSES */
+    --form-error-bg: hsl(0, 65%, 13%);           /* Deep burgundy error panel wrapper */
+    --form-error-text: hsl(0, 85%, 70%);         
+    --form-success-bg: hsl(174, 75%, 12%);       /* Deep teal success panel wrapper */
+    --form-success-text: hsl(174, 75%, 65%);     
+
+    /* 📐 CONTROLS */
+    --form-shadow: 0 20px 40px -15px hsla(222, 25%, 4%, 0.7);
+    --form-form-padding-vertical: 2.25rem;
+    --form-form-padding-horizontal: 2.25rem;
+    --form-field-gap: 1.2rem;
+    --form-input-padding-vertical: 0.75rem;
+    --form-title-margin-bottom: 0.4rem;
+    --form-subtitle-margin-bottom: 1.75rem;
+
+    /* dashborad */
+  /* 📊 DASHBOARD SPECIFIC TOKENS */
+    --dashboard-bg-page: hsl(222, 25%, 10%);       /* Continuous background depth */
+    --dashboard-bg-card: hsl(223, 20%, 14%);       /* Elevated sheet canvas */
+    --dashboard-border-color: hsl(217, 16%, 20%);  /* Clean grid panel separator */
+    
+    /* 📄 TEXT */
+    --dashboard-text-main: hsl(210, 40%, 96%);     /* Vibrant crisp off-white heading */
+    --dashboard-text-muted: hsl(215, 18%, 62%);    /* Muted secondary paragraph strings */
+    
+    /* ✅ STATUS BADGES & HIGHLIGHT GLOWS */
+    --dashboard-success-bg: hsla(145, 63%, 42%, 0.15); /* Soft emerald translucency */
+    --dashboard-success-text: hsl(145, 65%, 65%);       /* Clean emerald contrast text */
+    --dashboard-accent-color: hsl(243, 100%, 70%);     /* Electric indigo underline accent */
+
+    /* 📈 CONTROL SHADOWS & TIMINGS */
+    --dashboard-shadow-sm: 0 4px 12px -2px hsla(222, 25%, 4%, 0.5);
+    --dashboard-shadow-md: 0 16px 24px -8px hsla(222, 25%, 2%, 0.6);
+    --dashboard-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* nav */
+    /* 🧭 NAVBAR SURFACE LAYERS (Deep Luxury Dark Indigo-Slate) */
+    --nav-bg: hsl(222, 25%, 10%);             /* Main background structural canvas */
+    --nav-surface: hsl(223, 20%, 14%);        /* Container surface layer card/bar depth */
+    --nav-surface-hover: hsl(221, 18%, 19%);  /* Elevated layer on link items hover */
+    --nav-border: hsl(217, 16%, 20%);         /* Smooth structural hairline divider */
+    
+    /* 💎 HIGH-CONTRAST ACCENTS & HIGHLIGHTS */
+    --nav-accent: hsl(243, 100%, 70%);        /* Vibrant Electric Indigo for active states */
+    --nav-accent-hover: hsl(242, 100%, 76%);   
+    
+    /* 📄 TYPOGRAPHY DESIGN DEPTHS */
+    --nav-text-main: hsl(210, 40%, 96%);      /* Crisp, bright main text reading color */
+    --nav-text-muted: hsl(215, 18%, 62%);     /* Balanced cool secondary text / inactive links */
+    --nav-text-active: hsl(243, 100%, 75%);   /* Active navigation text accent color */
+
+    /* 📈 UX PERFECTION CONTROLS */
+    --nav-radius-sm: 8px;
+    --nav-radius-md: 12px;
+    --nav-shadow: 0 10px 30px -10px hsla(222, 25%, 5%, 0.7);
+    
+    /* ⚡ PREMIUM ANIMATION TIMINGS */
+    --nav-transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --nav-transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* 🔔 NOTIFICATION POPUP VARIABLES */
+    --toast-bg: hsl(223, 20%, 16%);           /* Slightly brighter card elevation layer */
+    --toast-border: hsl(217, 16%, 28%);       
+    --toast-text: hsl(210, 40%, 96%);         
+    --toast-shadow: 0 16px 32px -12px hsla(222, 25%, 2%, 0.75);
+    
+    /* Status Glow Accents */
+    --toast-success: hsl(145, 65%, 50%);
+    --toast-error: hsl(0, 85%, 60%);
+    --toast-info: hsl(243, 100%, 75%);
+}
+*{
+ box-sizing: border-box;
+ padding: 0;
+ margin: 0;
+}
+
+.app-container{
+    height: 100%;
+    width: 100%;
+   
+}

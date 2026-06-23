@@ -1,17 +1,21 @@
 import React, { useState, useEffect } from "react";
 import api from "../Api";
 import "./Home.css"; // Imported the updated home stylesheet
-
+import { useAuth } from "../context/AuthContext";
 export default function Home() {
     const [products, setProducts] = useState([]);
     const [message, setMessage] = useState("");
-
+    const [cart, setCart] = useState([]);
+    const { setNotifaction } = useAuth();
     // Fetch products from your API on load
     useEffect(() => {
         async function getProducts() {
             try {
-                const data = await api.get("/api/products");
-                setProducts(data.products || []);
+                const { data } = await api.get("/api/products");
+                setProducts([...data.products] || []);
+                if (data.cart) {
+                    setCart([...data.cart]);
+                }
             } catch (e) {
                 console.error("Failed to fetch products:", e);
             }
@@ -20,16 +24,29 @@ export default function Home() {
     }, []);
 
     // Add a product to the Cart
-    const addToCart = (productId) => {
-        fetch("http://localhost:3000/api/cart/add", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ productId }),
-            credentials: "include",
-        })
-            .then((res) => res.json())
-            .then((data) => setMessage(data.message))
-            .catch(() => setMessage("Login required to add items to cart!"));
+    const manageCart = async (act,productId, productTitle) => {
+        try {
+            const { data, message } = await api.post(`/api/cart/${act}`, {
+                productId,
+            });
+            setNotifaction({
+                id: productId,
+                message: `${message} ${productTitle} `,
+                type: "info",
+            });
+            setCart([...data.cart]);
+        } catch (e) {
+            console.log(e);
+        }
+    };
+    const removeFromCart = async (productId, productTitle) => {
+        try {
+            const { data } = await api.post("/api/cart/remove", { productId });
+            console.log(data);
+            setCart([...data.cart]);
+        } catch (e) {
+            console.log(e);
+        }
     };
 
     return (
@@ -45,7 +62,25 @@ export default function Home() {
                 <h2 className="section-title">Available Inventory</h2>
                 <div className="products-grid">
                     {products.map((product) => (
-                        <article key={product.id} className="product-card">
+                        <article
+                            key={product.id}
+                            className={`product-card ${cart.includes(product.id) ? "selected-cart" : ""}`}
+                        >
+                            {/* Only display the close/remove button if the item is inside the cart */}
+                            {cart.includes(product.id) && (
+                                <button
+                                    onClick={() =>
+                                        manageCart("remove",product.id, product.title)
+                                    }
+                                    className="btn-card-remove"
+                                    title="Remove from cart"
+                                    aria-label="Remove from cart"
+                                >
+                                    &times;{" "}
+                                    {/* This renders a clean '×' text symbol */}
+                                </button>
+                            )}
+
                             <div className="product-info">
                                 <span className="product-category">
                                     {product.category}
@@ -57,11 +92,17 @@ export default function Home() {
                                     ${product.price}
                                 </p>
                             </div>
+
                             <button
-                                onClick={() => addToCart(product.id)}
+                                onClick={() =>
+                                    manageCart("add",product.id, product.title)
+                                }
                                 className="btn btn-success"
+                                disabled={cart.includes(product.id)} // Handy if you want to disable it once added
                             >
-                                Add to Cart
+                                {cart.includes(product.id)
+                                    ? "Added to Cart"
+                                    : "Add to Cart"}
                             </button>
                         </article>
                     ))}

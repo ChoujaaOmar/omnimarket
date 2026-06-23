@@ -1,138 +1,198 @@
-/* Custom Global & Layout Properties */
-:root {
-    --primary-color: #3498db;
-    --primary-hover: #2980b9;
-    --success-color: #2ecc71;
-    --success-hover: #27ae60;
-    --text-main: #2c3e50;
-    --text-muted: #8a99a6;
-    --bg-card: #ffffff;
-    --border-color: #e2e8f0;
-    --alert-bg: #e1f5fe;
-    --alert-text: #0288d1;
-}
-
+/* Core Page Master Layout Alignment Mesh */
 .home-container {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem;
-    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 2.5rem 1.5rem;
+    color: var(--home-text-main);
+    background-color: var(--home-bg-page);
+    min-height: 100vh;
+    width: 100%;
 }
 
-/* Header Design */
+/* Header Section Integration styling */
 .home-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--home-border-color);
     padding-bottom: 1.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
 }
 
 .brand-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.75px;
+    margin: 0;
+    background: linear-gradient(135deg, var(--home-text-main), var(--home-text-muted));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* UI Feedback Systems */
+/* UI Alert Messages Layout */
 .alert-message {
-    background-color: var(--alert-bg);
-    color: var(--alert-text);
-    padding: 1rem;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    margin-bottom: 2rem;
-    border-left: 4px solid var(--alert-text);
+    background-color: var(--home-alert-bg);
+    color: var(--home-alert-text);
+    padding: 1rem 1.25rem;
+    border-radius: var(--home-radius);
+    font-size: 0.925rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid hsla(28, 90%, 65%, 0.15);
+    box-shadow: var(--home-shadow-sm);
 }
 
-/* Section Text */
+/* Section Controls Text */
 .section-title {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.25px;
+    margin-top: 0;
     margin-bottom: 1.5rem;
+    color: var(--home-text-main);
 }
 
-/* Product Responsive Grid Layout */
+/* Clean Fluid Inventory Grid Mesh */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1.5rem;
 }
 
-/* Modern Card Layout */
+/* Premium Card Structural Configurations */
 .product-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.25rem;
+    position: relative; 
+    background: var(--home-bg-card);
+    border: 1px solid var(--home-border-color);
+    border-radius: var(--home-radius);
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--home-shadow-sm);
+    transition: var(--home-transition);
+    overflow: hidden;
 }
 
+/* Reactive Hover Lifting States */
 .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transform: translateY(-5px);
+    border-color: hsl(217, 16%, 32%);
+    box-shadow: var(--home-shadow-lg);
 }
 
-/* Inner Product Details */
+/* Distinct Selected Cart Highlight Layer */
+.product-card.selected-cart {
+    background: var(--home-bg-card-selected);
+    border-color: var(--home-border-selected);
+    box-shadow: 0 0 0 1px var(--home-border-selected), var(--home-shadow-sm);
+}
+
+/* Product Text Metadata details spacing */
+.product-info {
+    margin-bottom: 1.5rem;
+}
+
 .product-category {
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: var(--home-text-muted);
     text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-weight: 800;
+    letter-spacing: 0.75px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
 }
 
 .product-title {
-    font-size: 1.05rem;
-    margin: 0.5rem 0;
-    font-weight: 600;
+    font-size: 1.15rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
     line-height: 1.4;
+    color: var(--home-text-main);
 }
 
 .product-price {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 1.25rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--home-text-main);
+    margin: 0;
 }
 
-/* Reusable Global Button Utilities */
+/* Interactive Utility Button Infrastructure */
 .btn {
     font-family: inherit;
     font-size: 0.9rem;
-    font-weight: 600;
-    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    padding: 0.7rem 1.25rem;
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--home-transition);
 }
 
 .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
 }
 
+/* Mock Action Controls (Amber Gold Stream) */
 .btn-primary {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: hsla(38, 92%, 50%, 0.1);
+    border: 1px solid var(--home-primary-color);
+    color: var(--home-primary-color);
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-hover);
+    background-color: var(--home-primary-color);
+    color: hsl(222, 25%, 10%);
+    box-shadow: 0 4px 12px hsla(38, 92%, 50%, 0.2);
 }
 
+/* Standard Purchase Actions (Electric Teal Stream) */
 .btn-success {
-    background-color: var(--success-color);
-    color: white;
+    background-color: var(--home-success-color);
+    color: hsl(222, 25%, 10%);
     width: 100%;
+    box-shadow: 0 4px 12px hsla(174, 75%, 44%, 0.15);
 }
 
 .btn-success:hover {
-    background-color: var(--success-hover);
+    background-color: var(--home-success-hover);
+    box-shadow: 0 6px 20px hsla(174, 75%, 44%, 0.25);
+}
+
+/* Disabled State for Added Items */
+.btn-success:disabled {
+    background-color: var(--home-success-bg);
+    color: var(--home-success-color);
+    border: 1px solid cubic-bezier(var(--home-success-color));
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Card Absolute Float Close/Remove Trigger */
+.btn-card-remove {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 26px;
+    height: 26px;
+    background: hsla(0, 75%, 50%, 0.1);
+    color: hsl(0, 85%, 65%);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+    cursor: pointer;
+    line-height: 1;
+    transition: var(--home-transition);
+    z-index: 5;
+}
+
+.btn-card-remove:hover {
+    background-color: hsl(0, 75%, 50%);
+    color: hsl(210, 40%, 98%);
 }

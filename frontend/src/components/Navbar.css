@@ -1,46 +1,117 @@
-/* Container styles */
+/* Outer Floating Container Box */
 .navbar {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: var(--nav-shadow);
+  padding: 0.85rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: var(--nav-transition-smooth);
+}
+
+/* Internal Centering Wrapper Constraint */
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background-color: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  width: 100%;
 }
 
-/* Logo styling */
+/* High-End Modern Typography Branding */
 .nav-logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #333333;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--nav-text-main);
+  letter-spacing: -0.75px;
+  cursor: pointer;
+  transition: var(--nav-transition-bounce);
+  user-select: none;
 }
 
-/* Links container */
+.nav-logo span {
+  color: var(--nav-text-active);
+  background: linear-gradient(135deg, var(--nav-accent), var(--nav-text-active));
+  background-clip: text; 
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-logo:hover {
+  transform: scale(1.03);
+}
+
+/* Structural Links Wrapper */
 .nav-links {
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 0.75rem; /* Tighter gap for modern pill architecture */
 }
 
-/* Individual links */
+/* Modern Pill Style Navigation Anchors */
 .nav-links a {
   text-decoration: none;
-  color: #666666;
-  font-weight: 500;
-  padding: 0.25rem 0;
-  transition: color 0.2s ease;
-  border-bottom: 2px solid transparent;
+  color: var(--nav-text-muted);
+  font-weight: 600;
+  font-size: 0.925rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--nav-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: var(--nav-transition-smooth);
 }
 
-/* Hover effect */
+/* Interactive Hover States */
 .nav-links a:hover {
-  color: #000000;
+  color: var(--nav-text-hover);
+  background-color: var(--nav-surface-hover);
+  transform: translateY(-1px);
 }
 
-/* React Router's active link style */
+/* Premium Reactive Active Link (Glassmorphism Pill overlay) */
 .nav-links a.active {
-  color: #3b82f6; /* Modern Blue */
-  border-bottom: 2px solid #3b82f6;
+  color: var(--nav-text-active);
+  background-color: var(--nav-surface);
+  box-shadow: inset 0 0 0 1px var(--nav-border), var(--nav-shadow);
 }
-#logoutBtn{
+
+/* Adding an elegant indicator line underneath the active item */
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--nav-accent);
+  box-shadow: 0 0 8px var(--nav-accent);
+  transition: var(--nav-transition-smooth);
+}
+
+/* Logout Button Wrapper Integration */
+.nav-logout-wrapper button, 
+#logoutBtn {
+  background: transparent;
+  border: 1px solid var(--nav-border);
+  color: var(--nav-text-muted);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.925rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--nav-radius-sm);
   cursor: pointer;
+  transition: var(--nav-transition-smooth);
+}
+
+.nav-logout-wrapper button:hover,
+#logoutBtn:hover {
+  background-color: hsla(0, 75%, 50%, 0.1);
+  border-color: hsla(0, 75%, 50%, 0.2);
+  color: hsl(0, 85%, 65%);
+  transform: translateY(-1px);
 }

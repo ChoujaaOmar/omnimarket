@@ -1,0 +1,118 @@
+/* Core Overlay Floating Dock Containers */
+.toast-wrapper {
+    position: fixed;
+    z-index: 9999; /* Absolute uppermost viewpoint surface stack overlay */
+    padding: 1rem;
+    pointer-events: none; /* Prevents container from blocking page clicks */
+    display: flex;
+    justify-content: center;
+}
+
+/* 🧭 POSITION RE-ANCHORING DRIVERS */
+.toast-wrapper.top-center { top: 0.1rem; left: 50%; transform: translateX(-50%); }
+.toast-wrapper.top-right  { top: 2rem; right: 1.5rem; }
+.toast-wrapper.top-left   { top: 2.5rem; left: .1rem; }
+.toast-wrapper.bottom-center { bottom: 1.5rem; left: 50%; transform: translateX(-50%); }
+
+/* Core Inner Surface Shell */
+.toast-body {
+    pointer-events: auto; /* Re-enables clicking for close triggers */
+    background-color: var(--toast-bg);
+    border: 1px solid var(--toast-border);
+    box-shadow: var(--toast-shadow);
+    border-radius: 8px;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 280px;
+    /* max-width: 420px; */
+    height: 2.5rem;
+}
+
+/* Micro Status Colors Bars Layouts */
+.toast-status-indicator {
+    width: 6px;
+    height: 18px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.toast-body.type-success .toast-status-indicator { background-color: var(--toast-success); box-shadow: 0 0 8px var(--toast-success); }
+.toast-body.type-error .toast-status-indicator   { background-color: var(--toast-error); box-shadow: 0 0 8px var(--toast-error); }
+.toast-body.type-info .toast-status-indicator    { background-color: var(--toast-info); box-shadow: 0 0 8px var(--toast-info); }
+
+/* Typography */
+.toast-message {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--toast-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+/* Manual Quick Dismiss Trigger */
+.toast-close-btn {
+    background: transparent;
+    border: none;
+    color: hsl(215, 14%, 55%);
+    font-size: 1.25rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.2rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.toast-close-btn:hover {
+    color: var(--toast-text);
+    background-color: hsla(215, 14%, 50%, 0.1);
+}
+
+/* ⚡ HIGH-END SMOOTH SPRING MOVEMENT KEYFRAMES */
+.toast-wrapper.enter {
+    animation: toastSlideIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.toast-wrapper.exit {
+    animation: toastSlideOut 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Special tracking logic adjustment if using a center-based alignment anchor */
+.toast-wrapper.top-center.enter {
+    animation: toastCenterSlideIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.toast-wrapper.top-center.exit {
+    animation: toastCenterSlideOut 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes toastCenterSlideIn {
+    from { opacity: 0; transform: translate(-50%, -20px) scale(0.95); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes toastCenterSlideOut {
+    from { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    to { opacity: 0; transform: translate(-50%, -15px) scale(0.95); }
+}
+
+@keyframes toastSlideOut {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-15px) scale(0.95); }
+}

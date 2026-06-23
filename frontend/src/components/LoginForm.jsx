@@ -27,17 +27,38 @@ export default function LoginForm() {
         e.preventDefault();
         setError(""); // Clear previous errors
         try {
-            const data = await api.post("/api/login", formData);
+            const { data, message } = await api.post("/api/login", formData);
+            console.log(data, message);
             if (data.user) {
                 auth.login(data.user);
                 setSuccess(true);
+                auth.setNotifaction({
+                    id: data.user.username,
+                    message,
+                    type: "success",
+                    position: "top-center",
+                });
                 setFormData({ username: "", password: "" });
                 navigate("/");
             } else {
-                setError(data.message || "Login failed.");
+                // setError(data.message || "Login failed.");
+                auth.setNotifaction({
+                    id: null,
+                    message,
+                    type: "error",
+                    position: "top-center",
+                });
             }
         } catch (err) {
-            setError("Server error. Could not connect to the database.");
+            // console.log(err);
+            // setError("Server error. Could not connect to the database.");
+                    auth.setNotifaction({
+                        id: null,
+                        message:
+                            "Server error. Could not connect to the database",
+                        type: "error",
+                        position: "top-center",
+                    });
         }
     };
 

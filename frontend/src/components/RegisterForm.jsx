@@ -84,7 +84,7 @@ export default function RegisterForm() {
                         id="password"
                         name="password"
                         label="Password"
-                        type="password"
+                        type="text"
                         value={formData.password}
                         onChange={handleChange}
                         placeholder="Create a password"

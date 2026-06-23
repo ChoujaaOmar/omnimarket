@@ -28,7 +28,7 @@ class Jwt {
             const decoded = jwt.verify(token, this.secret);
             return { isValide: true, result: decoded };
         } catch (error) {
-            return { isValide: false, result: error.message };
+            return { isValide: false, result: "something wrong" };
         }
     }
     

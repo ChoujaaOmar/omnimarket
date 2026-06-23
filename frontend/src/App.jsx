@@ -7,7 +7,10 @@ import { useAuth } from "./context/AuthContext";
 import LogoutForm from "./components/Logoutbtn";
 import Navbar from "./components/Navbar";
 import Dashboard from "./components/Dashboard";
-function App() {
+import Notification from "./components/Notification";
+import "./app.css";
+
+export default function App() {
     const auth = useAuth();
     useEffect(() => {
         const wasRefreshing = sessionStorage.getItem("is_refreshing");
@@ -30,7 +33,26 @@ function App() {
     return (
         <div className="app-container">
             <BrowserRouter>
+                {(auth.user || auth.notifaction.type === "error") && (
+                    <Notification
+                        id={auth.notifaction.id}
+                        message={auth.notifaction.message}
+                        type={auth.notifaction.type}
+                        position={
+                            auth.notifaction.position || "top-left"
+                        } /* Change to 'top-right', etc. to reposition */
+                        duration={3500}
+                        onClose={() =>
+                            setnotifaction({
+                                id: null,
+                                message: "",
+                                type: "info",
+                            })
+                        }
+                    />
+                )}
                 <Navbar></Navbar>
+
                 <Routes>
                     <Route path="/" element={auth.user ? <Home /> : ""} />
                     <Route path="/login" element={<LoginForm />} />
@@ -44,5 +66,3 @@ function App() {
         </div>
     );
 }
-
-export default App;

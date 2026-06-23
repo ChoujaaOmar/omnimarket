@@ -12,7 +12,10 @@ export default function Dashboard() {
                     <main className="dashboard-content">
                         <header className="dashboard-header">
                             <h1 className="welcome-title">
-                                Welcome to Your Dashboard, {user.username}
+                                Welcome to Your Dashboard,{" "}
+                                <span className="user-highlight">
+                                    {user.username}
+                                </span>
                             </h1>
                             <p className="subtitle">
                                 Your registration was successful. Welcome to

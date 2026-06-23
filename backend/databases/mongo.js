@@ -33,7 +33,6 @@ const userSchema = new Shema({
         trim: true,
         lowercase: true,
     },
-
 });
 
 userSchema.plugin(passportLocalMongoose);
@@ -44,17 +43,17 @@ console.log(process.env.SESSION_KEY);
 
 const session = mongoSession({
     secret: process.env.SESSION_KEY, // Change this to a strong secret
-    resave: false, // Don't save session if unmodified
+    resave: true, // Don't save session if unmodified
     saveUninitialized: false, // Don't create session until something is stored
     store: MongoStore.create({
-        ttl: 24 * 60 * 60, // Session expiration: 1 day (in seconds)
+        // ttl: 24 * 60 * 60, // Session expiration: 1 day (in seconds)
         autoRemove: "native", // Let MongoDB handle expired session cleanup
         client: mongoose.connection.getClient(),
         collectionName: "sessions",
     }),
 
     cookie: {
-        maxAge: 1000 * 60 * 60 * 24, // Cookie expiration: 1 day (in milliseconds)
+        // maxAge: 1000 * 60 * 60 * 24, // Cookie expiration: 1 day (in milliseconds)
         secure: false, // Set to true if using HTTPS/Production
         httpOnly: true, // Helps protect against XSS attacks
     },
