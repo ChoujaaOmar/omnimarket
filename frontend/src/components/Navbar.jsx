@@ -24,7 +24,20 @@ export default function Navbar() {
                 </div>
 
                 <div className="nav-links">
-                    <NavLink to="/" end>
+                    <NavLink
+                        to={!user ? "" : "/"}
+                        end
+                        style={{
+                            pointerEvents: !user ? "none" : "auto",
+                            opacity: !user ? 0.4 : 1,
+                            cursor: !user ? "not-allowed" : "pointer",
+                        }}
+                        onClick={(e) => {
+                            if (!user) {
+                                e.preventDefault();
+                            }
+                        }}
+                    >
                         <span>Home</span>
                     </NavLink>
 
@@ -38,7 +51,21 @@ export default function Navbar() {
                         </NavLink>
                     )}
 
-                    <NavLink to="/dashboard">
+                 
+                    <NavLink
+                        to={!user ? "" : "/dashboard"}
+                        end
+                        style={{
+                            pointerEvents: !user ? "none" : "auto",
+                            opacity: !user ? 0.4 : 1,
+                            cursor: !user ? "not-allowed" : "pointer",
+                        }}
+                        onClick={(e) => {
+                            if (!user) {
+                                e.preventDefault();
+                            }
+                        }}
+                    >
                         <span>Dashboard</span>
                     </NavLink>
                 </div>

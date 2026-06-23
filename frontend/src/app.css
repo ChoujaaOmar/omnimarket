@@ -130,5 +130,11 @@
 .app-container{
     height: 100%;
     width: 100%;
-   
+    background: var(--home-bg-page);
+    
+  }
+  
+  body{
+  background: var(--home-bg-page);
+
 }

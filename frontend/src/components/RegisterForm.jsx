@@ -28,17 +28,24 @@ export default function RegisterForm() {
         e.preventDefault();
         setError(""); // Clear previous errors
         try {
-            const data = await api.post("/api/register", formData);
-            if (data && data.message === "done") {
+            const {message ,data} = await api.post("/api/register", formData);
+            if (data) {
+                console.log(data)
                 const { password, ...info } = formData;
-                setSuccess(true);
+                  auth.setNotifaction({
+                      id: null,
+                      message,
+                      type: "success",
+                      position: "top-center",
+                  });
                 setFormData({ username: "", email: "", password: "" });
                 auth.login({ ...info, role: "admin" });
                 navigate("/");
             } else {
-                setError(data.message || "Registration failed.");
+                setError(message || "Registration failed.");
             }
         } catch (err) {
+            console.log("from the registefomr.jsx: " ,  err)
             setError("Server error. Could not connect to the database.");
         }
     };
@@ -51,12 +58,7 @@ export default function RegisterForm() {
                     Join us today! Please fill in your details.
                 </p>
 
-                {error && <div className="alert alert-error">{error}</div>}
-                {success && (
-                    <div className="alert alert-success">
-                        Account registered successfully!
-                    </div>
-                )}
+                
 
                 <form onSubmit={handleSubmit} className="form-element">
                     <FormField

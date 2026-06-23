@@ -42,13 +42,7 @@ export default function App() {
                             auth.notifaction.position || "top-left"
                         } /* Change to 'top-right', etc. to reposition */
                         duration={3500}
-                        onClose={() =>
-                            setnotifaction({
-                                id: null,
-                                message: "",
-                                type: "info",
-                            })
-                        }
+                      
                     />
                 )}
                 <Navbar></Navbar>
