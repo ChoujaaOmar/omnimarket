@@ -32,6 +32,7 @@ export default function LoginForm() {
             if (data.user) {
                 auth.login(data.user);
                 setSuccess(true);
+                auth.setCart([...data.cart])
                 auth.setNotifaction({
                     id: data.user.username,
                     message,

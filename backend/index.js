@@ -34,9 +34,18 @@ const validating = (req, res, next) => {
     next(err);
 };
 
+const saveInfoMongo = async (req, res, next) => {
+    const { username } = req.body;
+    const cart = req.session.cart;
+    const result = await User.findOneAndUpdate(
+        { username },
+        { $set: { cart: cart } },
+    );
+    console.log("from saveInfoMongo fn: result ::::", result);
+    next();
+};
 app.post("/api/register", async (req, res) => {
     const { password, email, username } = req.body;
-    req.session.carts = req.session.carts || {};
     let user = {};
     try {
         const users = await User.find({
@@ -45,8 +54,7 @@ app.post("/api/register", async (req, res) => {
         if (users.length === 0) {
             const newUser = new User({ username, email });
             user = await User.register(newUser, password);
-            let userCart = username.replaceAll(" ", "");
-            req.session.carts = { ...req.session.carts, [userCart]: [] };
+            req.session.cart = [];
             req.session.token = jwt.token(
                 user.id,
                 user.username,
@@ -54,19 +62,27 @@ app.post("/api/register", async (req, res) => {
                 user.email,
                 user.id,
             );
-            console.log("from Regsitering: ", req.session, "register the user :   ", req.user)
-            return res.json({ message: "Registered successfully", data: { user: req.user || "user not" } });
+            console.log(
+                "from Regsitering: ",
+                req.session,
+                "register the user :   ",
+                user,
+            );
+            return res.json({
+                message: "Registered successfully",
+                data: { user: user || "user not" },
+            });
         }
         if (users.length > 1) {
             return res.json({
                 message: "the username and the email already exist",
-                data: {}
+                data: {},
             });
         }
         const takenField = users[0].email === email ? "email" : "username";
         return res.json({ message: `the ${takenField} exist`, data: {} });
     } catch (err) {
-        return res.json({ message: "error " + err.message});
+        return res.json({ message: "error " + err.message });
     }
 });
 app.post(
@@ -77,6 +93,7 @@ app.post(
     }),
     async (req, res) => {
         const { username } = req.body;
+        
         const user = await User.findOne({ username }).exec();
         req.session.token = jwt.token(
             user.id,
@@ -85,7 +102,9 @@ app.post(
             user.email,
             user.id,
         );
-        // console.log("api/login:  ", req.session);
+
+        req.session.cart = user.cart;
+        console.log("api/login session:  ", req.session);
         res.json({
             message: "seccussfully login!",
             data: {
@@ -94,6 +113,7 @@ app.post(
                     username: user.username,
                     role: user.role,
                 },
+                cart: req.session.cart
             },
         });
     },
@@ -103,23 +123,21 @@ app.get("/api/error", (req, res) => {
     res.json({ message: "the user isn't valide", user: null });
 });
 
-app.post("/api/logout", (req, res) => {
+app.post("/api/logout", saveInfoMongo, async (req, res) => {
     req.session.token = "";
-    // console.log("api/lougoout:  ", req.session);
+    req.session.cart = [];
+    console.log("api/lougoout:  req.sesison: :: ", req.session);
     res.json({ message: "done logout it" });
 });
 app.get("/api/products", validating, async (req, res) => {
-    const { u: username } = req.query;
+    // const { u: username } = req.query;
     const results = await postgres.query("SELECT * FROM products");
 
-    console.log(
-        "api/products:  ",
-        req.session.carts[username.replaceAll(" ", "")],
-    );
+    console.log("api/products: req.session:   ", req.session);
     res.json({
         message: "done",
         data: {
-            cart: req.session.carts[username.replaceAll(" ", "")],
+            cart: req.session.cart,
             products: results.rows,
         },
     });
@@ -127,8 +145,8 @@ app.get("/api/products", validating, async (req, res) => {
 app.post("/api/cart/:act", validating, async (req, res) => {
     const { act } = req.params;
     const { productId, username } = req.body;
-    let carts = req.session.carts || {};
-    let cart = carts[username.replaceAll(" ", "")];
+    let cart = req.session.cart || [];
+  
     if (act === "add") {
         // console.log("api/card.add:  ", req.session);
         if (!cart.includes(productId)) cart.push(productId);
@@ -138,11 +156,11 @@ app.post("/api/cart/:act", validating, async (req, res) => {
         cart = cart.filter((id) => id !== productId);
         // console.log(cart);
     }
-    req.session.carts[username.replaceAll(" ", "")] = cart;
+    req.session.cart = cart;
     // console.log(req.session.cart);
     res.json({
         message: `${act.toUpperCase()}`,
-        data: { cart: req.session.carts[username.replaceAll(" ", "")] },
+        data: { cart: req.session.cart },
     });
 });
 

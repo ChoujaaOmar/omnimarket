@@ -9,24 +9,30 @@ import Navbar from "./components/Navbar";
 import Dashboard from "./components/Dashboard";
 import Notification from "./components/Notification";
 import "./app.css";
+import api from "./Api";
 
 export default function App() {
     const auth = useAuth();
+     const handleBeforeUnload = () => {
+         sessionStorage.setItem("is_refreshing", true);
+     };
     useEffect(() => {
         const wasRefreshing = sessionStorage.getItem("is_refreshing");
+         function forceLogout() {
+            if (!wasRefreshing) {
+                sessionStorage.removeItem("is_refreshing");
+                auth.logout();
+            }
 
-        if (!wasRefreshing) {
-            sessionStorage.removeItem("is_refreshing");
-
-            auth.logout();
+           
+            window.addEventListener("beforeunload", handleBeforeUnload);
         }
-
-        const handleBeforeUnload = () => {
-            sessionStorage.setItem("is_refreshing", true);
-        };
-        window.addEventListener("beforeunload", handleBeforeUnload);
+        forceLogout()
 
         return () => {
+             const data =  api.post("/api/logout", {
+                    username: auth.user.username ,
+                });
             window.removeEventListener("beforeunload", handleBeforeUnload);
         };
     }, []);
@@ -42,7 +48,6 @@ export default function App() {
                             auth.notifaction.position || "top-left"
                         } /* Change to 'top-right', etc. to reposition */
                         duration={3500}
-                      
                     />
                 )}
                 <Navbar></Navbar>

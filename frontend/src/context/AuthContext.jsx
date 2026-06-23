@@ -7,6 +7,8 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [notifaction, setNotifaction] = useState({id:null, message: "", type: "info" });
+    const [cart, setCart] = useState([]);
+    
     useEffect(() => {
         const storedUser = localStorage.getItem("user");
         if (storedUser) {
@@ -26,7 +28,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, logout, loading,notifaction, setNotifaction }}>
+        <AuthContext.Provider value={{ user, login, logout, loading,notifaction, setNotifaction , cart, setCart}}>
             {!loading && children}
         </AuthContext.Provider>
     );

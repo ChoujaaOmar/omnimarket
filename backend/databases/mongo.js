@@ -33,6 +33,11 @@ const userSchema = new Shema({
         trim: true,
         lowercase: true,
     },
+    cart: {
+        type: [Number],
+        default: []
+
+    }
 });
 
 userSchema.plugin(passportLocalMongoose);
