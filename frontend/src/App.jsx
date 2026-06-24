@@ -50,51 +50,51 @@ export default function App() {
     //         );
     //     };
     // }, [auth?.user]);
-   useEffect(() => {
-       // 1. Check if we just came back from a refresh on mount
-    
-       
+    useEffect(() => {
+        // 1. Check if we just came back from a refresh on mount
 
-       // Reset the flag to "false" immediately on mount so it's ready to catch a close event
-       sessionStorage.setItem("is_refreshing", "false");
+        // Reset the flag to "false" immediately on mount so it's ready to catch a close event
+        sessionStorage.setItem("is_refreshing", "false");
 
-       // 2. This fires the moment a refresh or close is initiated
-       const handleBeforeUnload = () => {
-           sessionStorage.setItem("is_refreshing", "true");
-       };
+        // 2. This fires the moment a refresh or close is initiated
+        const handleBeforeUnload = () => {
+            sessionStorage.setItem("is_refreshing", "true");
+        };
 
-       // 3. This fires when the tab actually goes into the background/closes
-       const handleVisibilityChange = () => {
-           // If the tab is hiding, check if it's because of a refresh
-           const isRefreshing =
-               sessionStorage.getItem("is_refreshing") === "true";
+        // 3. This fires when the tab actually goes into the background/closes
+        const handleVisibilityChange = async () => {
+            // If the tab is hiding, check if it's because of a refresh
+            const isRefreshing =
+                sessionStorage.getItem("is_refreshing") === "true";
 
-           // If it is NOT refreshing and the page is hidden, they are closing the tab!
-           if (
-               document.visibilityState === "hidden" &&
-               !isRefreshing &&
-               auth?.user?.username
-           ) {
-               api.post(
-                   "/api/logout",
-                   { username: auth.user.username },
-                   { keepalive: true },
-               ).catch((e) => console.log("Tab close logout failed:", e));
-               auth.logout()
-           }
-       };
+            // If it is NOT refreshing and the page is hidden, they are closing the tab!
+            if (
+                document.visibilityState === "hidden" &&
+                !isRefreshing &&
+                auth?.user?.username
+            ) {
+                
+                await api.post(
+                    "/api/logout",
+                    { username: auth.user.username },
+                    { keepalive: true },
+                ).catch((e) => console.log("Tab close logout failed:", e));
+                auth.logout();
+                console.log("ath user, logout: ", auth.user)
+            }
+        };
 
-       window.addEventListener("beforeunload", handleBeforeUnload);
-       document.addEventListener("visibilitychange", handleVisibilityChange);
+        window.addEventListener("beforeunload", handleBeforeUnload);
+        document.addEventListener("visibilitychange", handleVisibilityChange);
 
-       return () => {
-           window.removeEventListener("beforeunload", handleBeforeUnload);
-           document.removeEventListener(
-               "visibilitychange",
-               handleVisibilityChange,
-           );
-       };
-   }, []);
+        return () => {
+            window.removeEventListener("beforeunload", handleBeforeUnload);
+            document.removeEventListener(
+                "visibilitychange",
+                handleVisibilityChange,
+            );
+        };
+    }, []);
 
     return (
         <div className="app-container">
