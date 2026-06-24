@@ -20,6 +20,28 @@ export const AuthProvider = ({ children }) => {
         setLoading(false);
     }, []);
 
+    // 🔌 SILENT WEBSOCKET HANDLER
+  useEffect(() => {
+      if (!user?.username) return;
+
+      const ws = new WebSocket("ws://localhost:3000");
+
+      ws.onopen = () => {
+          console.log("WebSocket connected.");
+          // 🔥 Send your IDENTIFY payload so the backend gets the username rawData
+          ws.send(
+              JSON.stringify({
+                  type: "IDENTIFY",
+                  username: user.username,
+              }),
+          );
+      };
+
+      return () => {
+          ws.close();
+      };
+  }, [user]);
+
     const login = (userData) => {
         setUser(userData);
         // 💾 Save to sessionStorage so it binds tightly to this specific tab lifecycle
