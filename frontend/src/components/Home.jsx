@@ -13,7 +13,6 @@ export default function Home() {
                 const { data } = await api.get(`/api/products?u=${user.username}`);
                 const {products, cart: c}= data
                 setProducts([...products] || []);
-                console.log("cart are :  ", c)
                 if (c) {
                     setCart([...c]);
                 }

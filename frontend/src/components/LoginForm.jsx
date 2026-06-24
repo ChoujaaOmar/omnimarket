@@ -12,9 +12,6 @@ export default function LoginForm() {
     });
     const auth = useAuth();
     const navigate = useNavigate();
-    const [error, setError] = useState("");
-    const [success, setSuccess] = useState(false);
-
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData((prevData) => ({
@@ -25,13 +22,11 @@ export default function LoginForm() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setError(""); // Clear previous errors
+        
         try {
             const { data, message } = await api.post("/api/login", formData);
-            console.log(data, message);
             if (data.user) {
                 auth.login(data.user);
-                setSuccess(true);
                 auth.setCart([...data.cart])
                 auth.setNotifaction({
                     id: data.user.username,
@@ -42,7 +37,7 @@ export default function LoginForm() {
                 setFormData({ username: "", password: "" });
                 navigate("/");
             } else {
-                // setError(data.message || "Login failed.");
+                // setError(message || "Login failed.");
                 auth.setNotifaction({
                     id: null,
                     message,
@@ -51,7 +46,6 @@ export default function LoginForm() {
                 });
             }
         } catch (err) {
-            // console.log(err);
             // setError("Server error. Could not connect to the database.");
                     auth.setNotifaction({
                         id: null,
@@ -71,7 +65,6 @@ export default function LoginForm() {
                     Please enter your details to sign in.
                 </p>
 
-                {error && <div className="alert alert-error">{error}</div>}
 
                 <form onSubmit={handleSubmit} className="form-element">
                     <FormField

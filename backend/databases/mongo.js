@@ -44,7 +44,6 @@ userSchema.plugin(passportLocalMongoose);
 
 const User = mongoose.model("User", userSchema);
 
-console.log(process.env.SESSION_KEY);
 
 const session = mongoSession({
     name:"cart",
@@ -52,14 +51,14 @@ const session = mongoSession({
     resave: false, // don't save session if unmodified
     saveUninitialized: false, // Don't create session until something is stored
     store: MongoStore.create({
-        ttl: 4 * 60 * 60, // Session expiration: 4h (in seconds)
+        // ttl: 4 * 60 * 60, // Session expiration: 4h (in seconds)
         autoRemove: "native", // Let MongoDB handle expired session cleanup
         client: mongoose.connection.getClient(),
         collectionName: "sessions",
     }),
 
     cookie: {
-        maxAge: 1000 * 60 * 60 * 4, // Cookie expiration: 4h (in milliseconds)
+        // maxAge: 1000 * 60 * 60 * 4, // Cookie expiration: 4h (in milliseconds)
         secure: false, // Set to true if using HTTPS/Production
         httpOnly: true, // Helps protect against XSS attacks
     },
