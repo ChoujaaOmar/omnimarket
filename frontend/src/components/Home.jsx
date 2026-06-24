@@ -5,17 +5,17 @@ import { useAuth } from "../context/AuthContext";
 export default function Home() {
     const [products, setProducts] = useState([]);
     const [message, setMessage] = useState("");
-    const [cart, setCart] = useState([]);
-    const { setNotifaction ,user} = useAuth();
+    const { setNotifaction ,user, cart, setCart} = useAuth();
     // Fetch products from your API on load
     useEffect(() => {
         async function getProducts() {
             try {
                 const { data } = await api.get(`/api/products?u=${user.username}`);
-                const {products, cart}= data
+                const {products, cart: c}= data
                 setProducts([...products] || []);
-                if (cart) {
-                    setCart([...cart]);
+                console.log("cart are :  ", c)
+                if (c) {
+                    setCart([...c]);
                 }
             } catch (e) {
                 console.error("Failed to fetch products:", e);

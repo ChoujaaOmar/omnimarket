@@ -11,6 +11,7 @@ export default function Navbar() {
 
     useEffect(() => {
         const toRegister = window.location.pathname === "/register";
+        console.log("from navebar  user: ",user)
         if (!user && !toRegister) {
             navigate("/login", { replace: true });
         }
