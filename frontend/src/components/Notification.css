@@ -10,7 +10,7 @@
 
 /* 🧭 POSITION RE-ANCHORING DRIVERS */
 .toast-wrapper.top-center { top: 0.1rem; left: 50%; transform: translateX(-50%); }
-.toast-wrapper.top-right  { top: 2rem; right: 1.5rem; }
+.toast-wrapper.top-right  { top: 2rem; right: .5rem; }
 .toast-wrapper.top-left   { top: 2.5rem; left: .1rem; }
 .toast-wrapper.bottom-center { bottom: 1.5rem; left: 50%; transform: translateX(-50%); }
 
