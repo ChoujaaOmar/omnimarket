@@ -44,7 +44,6 @@ userSchema.plugin(passportLocalMongoose);
 
 const User = mongoose.model("User", userSchema);
 
-console.log(process.env.SESSION_KEY);
 
 const session = mongoSession({
     name:"cart",

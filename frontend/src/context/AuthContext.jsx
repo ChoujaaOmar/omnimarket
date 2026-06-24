@@ -12,7 +12,6 @@ export const AuthProvider = ({ children }) => {
     const [cart, setCart] = useState([]);
 
     useEffect(() => {
-        // 🔄 Read from sessionStorage instead of localStorage on mount
         const storedUser = sessionStorage.getItem("user");
         if (storedUser) {
             setUser(JSON.parse(storedUser));
@@ -21,26 +20,22 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     // 🔌 SILENT WEBSOCKET HANDLER
-  useEffect(() => {
-      if (!user?.username) return;
-
-      const ws = new WebSocket("ws://localhost:3000");
-
-      ws.onopen = () => {
-          console.log("WebSocket connected.");
-          // 🔥 Send your IDENTIFY payload so the backend gets the username rawData
-          ws.send(
-              JSON.stringify({
-                  type: "IDENTIFY",
-                  username: user.username,
-              }),
-          );
-      };
-
-      return () => {
-          ws.close();
-      };
-  }, [user]);
+    useEffect(() => {
+        if (!user?.username) return;
+        const ws = new WebSocket("ws://localhost:3000");
+        ws.onopen = () => {
+            // 🔥 Send your IDENTIFY payload so the backend gets the username rawData
+            ws.send(
+                JSON.stringify({
+                    type: "IDENTIFY",
+                    username: user.username,
+                }),
+            );
+        };
+        return () => {
+            ws.close();
+        };
+    }, [user]);
 
     const login = (userData) => {
         setUser(userData);

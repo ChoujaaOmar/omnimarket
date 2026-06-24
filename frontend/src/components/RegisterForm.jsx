@@ -29,7 +29,7 @@ export default function RegisterForm() {
         setError("");
         try {
             const { message, data } = await api.post("/api/register", formData);
-            console.log("from registerFrom", message, data);
+           
             if (data) {
                 const { password, ...info } = formData;
                 auth.setNotifaction({
@@ -38,12 +38,10 @@ export default function RegisterForm() {
                     type: "success",
                     position: "top-center",
                 });
-                console.log("from insider registerFrom", message, data);
                 setFormData({ username: "", email: "", password: "" });
                 auth.login({ ...info, role: "admin" });
                 navigate("/");
             } else {
-                console.log("message : " , message)
                 setError(message || "Registration failed.");
                   auth.setNotifaction({
                       id: null,
@@ -53,7 +51,6 @@ export default function RegisterForm() {
                   });
             }
         } catch (err) {
-            console.log("from the registefomr.jsx: ", err);
             setError("Server error. Could not connect to the database.");
         }
     };

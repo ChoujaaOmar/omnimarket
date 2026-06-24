@@ -8,7 +8,6 @@ const LocalStrategy = require("passport-local").Strategy;
 const jwt = require("./authentication/jwt");
 const postgres = require("./databases/pg");
 const axios = require("axios");
-// require("dotenv").config();
 const http = require("http");
 const { WebSocketServer } = require("ws");
 
@@ -42,7 +41,6 @@ const validating = (req, res, next) => {
 };
 
 wss.on("connection", (ws, req) => {
-    // Keep track of the session ID for this specific socket
     let clientSessionId = null;
 
     session(req, {}, () => {
@@ -54,23 +52,19 @@ wss.on("connection", (ws, req) => {
             const message = JSON.parse(rawData.toString());
             if (message.type === "IDENTIFY") {
                 ws.username = message.username;
-                console.log(`Socket verified for user: ${message.username}`);
             }
         } catch (e) {
             console.error("Error parsing socket message:", e);
         }
     });
 
-    // 🚨 COLD CLOSE TRIGGER
+
     ws.on("close", () => {
         if (!clientSessionId || !ws.username) {
-            console.log(
-                "Tab closed, but no session ID or username was linked.",
-            );
             return;
         }
 
-        // 🔍 1. Manually fetch the FRESH, live session data right now
+      
         req.sessionStore.get(clientSessionId, async (err, currentSession) => {
             if (err || !currentSession) {
                 console.error(
@@ -80,29 +74,18 @@ wss.on("connection", (ws, req) => {
                 return;
             }
 
-            // Get the live cart state
             const freshCart = currentSession.cart || [];
-            console.log(
-                `🔴 User ${ws.username} closed tab. Latest cart data retrieved:`,
-                freshCart,
-            );
 
             try {
-                // 💾 2. Save the fresh cart to your User collection
                 const result = await User.findOneAndUpdate(
                     { username: ws.username },
                     { $set: { cart: freshCart } },
-                    { returnDocument: "after" }, // 👈 Swapped { new: true } with this to fix the warning
-                );
-                console.log(
-                    "MongoDB User document updated successfully:",
-                    result ? "User Updated" : "User Not Found",
+                    { returnDocument: "after" }, 
                 );
             } catch (mongoErr) {
                 console.error("Error updating user cart in MongoDB:", mongoErr);
             }
 
-            // 🧼 3. Wipe the session from the session store database
             req.sessionStore.destroy(clientSessionId, (destroyErr) => {
                 if (destroyErr) {
                     console.error(
@@ -111,7 +94,6 @@ wss.on("connection", (ws, req) => {
                     );
                     return;
                 }
-                console.log("Session safely destroyed and cleared.");
             });
         });
     });
@@ -158,7 +140,6 @@ app.post(
     }),
     async (req, res) => {
         const { username } = req.body;
-        console.log("from the login:  ");
         const user = await User.findOne({ username }).exec();
         req.session.token = jwt.token(
             user.id,
@@ -169,7 +150,6 @@ app.post(
         );
 
         req.session.cart = user.cart;
-        console.log("api/login session:  ", req.session);
         res.json({
             message: "seccussfully login!",
             data: {
@@ -197,20 +177,12 @@ app.post("/api/logout", async (req, res) => {
     );
 
     req.session.destroy();
-    console.log(
-        "from saveInfoMongo fn: result ::::",
-        result,
-        "usernmae : ",
-        username,
-    );
-    console.log("api/lougoout:  req.sesison: :: ", req.session);
+
     res.json({ message: "done logout it" });
 });
 app.get("/api/products", validating, async (req, res) => {
-    // const { u: username } = req.query;
     const results = await postgres.query("SELECT * FROM products");
 
-    console.log("api/products: req.session:   ", req.session);
     res.json({
         message: "done",
         data: {
@@ -226,15 +198,10 @@ app.post("/api/cart/:act", validating, async (req, res) => {
 
     if (act === "add") {
         if (!cart.includes(productId)) cart.push(productId);
-        console.log("api/card.add:  ", req.session);
     } else if (act === "remove") {
-        console.log("remove route");
-        // console.log("before", carts);
         cart = cart.filter((id) => id !== productId);
-        // console.log(cart);
     }
     req.session.cart = cart;
-    // console.log(req.session.cart);
     res.json({
         message: `${act.toUpperCase()}`,
         data: { cart: req.session.cart },
@@ -243,32 +210,8 @@ app.post("/api/cart/:act", validating, async (req, res) => {
 
 app.use((err, req, res, next) => {
     console.log("this is the error handler", err);
-    console.log(err.message);
     res.json({ message: err.message, data: null });
 });
-
-// app.listen(PORT, () => {
-//     console.log(`Server is running on port ${PORT}`);
-// });
-
-// 3. Handle WebSocket connections
-// wss.on('connection', (ws) => {
-//     console.log('React frontend connected via WebSocket!');
-
-//     // Handle incoming messages from React
-//     ws.on('message', (rawData) => {
-//         // Data comes in as a buffer, parse it to a string or JSON object
-//         const message = rawData.toString();
-//         console.log(`Received from frontend: ${message}`);
-
-//         // Example: Send a confirmation back to the client
-//         ws.send(JSON.stringify({ type: "ACK", data: "Message received!" }));
-//     });
-
-//     ws.on('close', () => {
-//         console.log('React frontend disconnected.');
-//     });
-// });
 
 server.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
