@@ -24,7 +24,6 @@ export const AuthProvider = ({ children }) => {
         if (!user?.username) return;
         const ws = new WebSocket("ws://localhost:3000");
         ws.onopen = () => {
-            // 🔥 Send your IDENTIFY payload so the backend gets the username rawData
             ws.send(
                 JSON.stringify({
                     type: "IDENTIFY",
@@ -39,7 +38,6 @@ export const AuthProvider = ({ children }) => {
 
     const login = (userData) => {
         setUser(userData);
-        // 💾 Save to sessionStorage so it binds tightly to this specific tab lifecycle
         sessionStorage.setItem("user", JSON.stringify(userData));
     };
 

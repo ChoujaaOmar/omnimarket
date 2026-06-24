@@ -46,11 +46,7 @@ wss.on("connection", (ws, req) => {
 
     session(req, {}, () => {
         clientSessionId = req.sessionID;
-
         if (clientSessionId && pendingDestructions.has(clientSessionId)) {
-            console.log(
-                `✨ User refreshed page. Canceling session destruction for: ${clientSessionId}`,
-            );
             clearTimeout(pendingDestructions.get(clientSessionId));
             pendingDestructions.delete(clientSessionId);
         }
@@ -61,16 +57,13 @@ wss.on("connection", (ws, req) => {
             const message = JSON.parse(rawData.toString());
             if (message.type === "IDENTIFY") {
                 ws.username = message.username;
-                console.log(`Socket active and verified for: ${ws.username}`);
             }
         } catch (e) {
             console.error("Error parsing socket message:", e);
         }
     });
 
-   
     ws.on("close", () => {
-    
         const usernameToCleanup = ws.username;
 
         if (!clientSessionId || !usernameToCleanup) {
@@ -83,10 +76,6 @@ wss.on("connection", (ws, req) => {
 
         // Start a 3-second countdown timer
         const timer = setTimeout(() => {
-            console.log(
-                `🔴 Timer expired. User ${usernameToCleanup} actually closed the tab. Executing DB write...`,
-            );
-
             req.sessionStore.get(
                 clientSessionId,
                 async (err, currentSession) => {
@@ -107,9 +96,6 @@ wss.on("connection", (ws, req) => {
                             { $set: { cart: freshCart } },
                             { returnDocument: "after" },
                         );
-                        console.log(
-                            `💾 Saved fresh cart items for ${usernameToCleanup} to MongoDB.`,
-                        );
                     } catch (mongoErr) {
                         console.error(
                             "Error updating user cart in MongoDB:",
@@ -117,23 +103,10 @@ wss.on("connection", (ws, req) => {
                         );
                     }
 
-                    // Destroy the session profile from the DB store
-                    req.sessionStore.destroy(clientSessionId, (destroyErr) => {
-                        if (destroyErr) {
-                            console.error(
-                                "Error destroying session from store:",
-                                destroyErr,
-                            );
-                        } else {
-                            console.log(
-                                `🧼 Session ${clientSessionId} permanently deleted.`,
-                            );
-                        }
-                    });
+                    req.sessionStore.destroy(clientSessionId);
                 },
             );
 
-            // Clean up the timer registry record
             pendingDestructions.delete(clientSessionId);
         }, 3000); // 3000ms delay gives plenty of time for a standard page refresh reload
 
