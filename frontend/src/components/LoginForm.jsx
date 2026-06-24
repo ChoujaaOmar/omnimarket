@@ -28,7 +28,7 @@ export default function LoginForm() {
         setError(""); // Clear previous errors
         try {
             const { data, message } = await api.post("/api/login", formData);
-            console.log(data, message);
+            console.log(data)
             if (data.user) {
                 auth.login(data.user);
                 setSuccess(true);
@@ -42,7 +42,8 @@ export default function LoginForm() {
                 setFormData({ username: "", password: "" });
                 navigate("/");
             } else {
-                // setError(data.message || "Login failed.");
+                // setError(message || "Login failed.");
+                console.log(message)
                 auth.setNotifaction({
                     id: null,
                     message,
@@ -51,7 +52,7 @@ export default function LoginForm() {
                 });
             }
         } catch (err) {
-            // console.log(err);
+            console.log(err);
             // setError("Server error. Could not connect to the database.");
                     auth.setNotifaction({
                         id: null,

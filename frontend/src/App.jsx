@@ -50,51 +50,29 @@ export default function App() {
     //         );
     //     };
     // }, [auth?.user]);
-   useEffect(() => {
-       // 1. Check if we just came back from a refresh on mount
-    
+    useEffect(() => {
+        const u = auth?.user?.username;
        
 
-       // Reset the flag to "false" immediately on mount so it's ready to catch a close event
-       sessionStorage.setItem("is_refreshing", "false");
+        // Mark this tab session context as active while the page remains loaded
+        sessionStorage.setItem("tab_is_active", "true");
 
-       // 2. This fires the moment a refresh or close is initiated
-       const handleBeforeUnload = () => {
-           sessionStorage.setItem("is_refreshing", "true");
-       };
+        const handleUnload = () => {
+            console.log("this is from the handler", u);
+            if (sessionStorage.getItem("tab_is_active") === "true") {
+                api.post(
+                    "/api/logout",
+                    { username: u },
+                    { keepalive: true }, // 🔥 Keep request alive even after tab window dies
+                ).catch((e) => console.log("Tab close cleanup failed:", e));
+            }
+        };
 
-       // 3. This fires when the tab actually goes into the background/closes
-       const handleVisibilityChange = () => {
-           // If the tab is hiding, check if it's because of a refresh
-           const isRefreshing =
-               sessionStorage.getItem("is_refreshing") === "true";
-
-           // If it is NOT refreshing and the page is hidden, they are closing the tab!
-           if (
-               document.visibilityState === "hidden" &&
-               !isRefreshing &&
-               auth?.user?.username
-           ) {
-               api.post(
-                   "/api/logout",
-                   { username: auth.user.username },
-                   { keepalive: true },
-               ).catch((e) => console.log("Tab close logout failed:", e));
-               auth.logout()
-           }
-       };
-
-       window.addEventListener("beforeunload", handleBeforeUnload);
-       document.addEventListener("visibilitychange", handleVisibilityChange);
-
-       return () => {
-           window.removeEventListener("beforeunload", handleBeforeUnload);
-           document.removeEventListener(
-               "visibilitychange",
-               handleVisibilityChange,
-           );
-       };
-   }, []);
+        window.addEventListener("unload", handleUnload);
+        return () => {
+            window.removeEventListener("unload", handleUnload);
+        };
+    }, [auth?.user]);
 
     return (
         <div className="app-container">

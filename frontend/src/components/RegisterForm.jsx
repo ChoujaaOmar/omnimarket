@@ -26,26 +26,34 @@ export default function RegisterForm() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setError(""); // Clear previous errors
+        setError("");
         try {
-            const {message ,data} = await api.post("/api/register", formData);
+            const { message, data } = await api.post("/api/register", formData);
+            console.log("from registerFrom", message, data);
             if (data) {
-                console.log(data)
                 const { password, ...info } = formData;
-                  auth.setNotifaction({
-                      id: null,
-                      message,
-                      type: "success",
-                      position: "top-center",
-                  });
+                auth.setNotifaction({
+                    id: null,
+                    message,
+                    type: "success",
+                    position: "top-center",
+                });
+                console.log("from insider registerFrom", message, data);
                 setFormData({ username: "", email: "", password: "" });
                 auth.login({ ...info, role: "admin" });
                 navigate("/");
             } else {
+                console.log("message : " , message)
                 setError(message || "Registration failed.");
+                  auth.setNotifaction({
+                      id: null,
+                      message,
+                      type: "error",
+                      position: "top-center",
+                  });
             }
         } catch (err) {
-            console.log("from the registefomr.jsx: " ,  err)
+            console.log("from the registefomr.jsx: ", err);
             setError("Server error. Could not connect to the database.");
         }
     };
@@ -57,9 +65,6 @@ export default function RegisterForm() {
                 <p className="form-subtitle">
                     Join us today! Please fill in your details.
                 </p>
-
-                
-
                 <form onSubmit={handleSubmit} className="form-element">
                     <FormField
                         id="username"

@@ -62,25 +62,17 @@ app.post("/api/register", async (req, res) => {
                 user.email,
                 user.id,
             );
-            console.log(
-                "from Regsitering: ",
-                req.session,
-                "register the user :   ",
-                user,
-            );
             return res.json({
                 message: "Registered successfully",
                 data: { user: user || "user not" },
             });
-        }
-        if (users.length > 1) {
+        } else if (users.length > 1) {
             return res.json({
                 message: "the username and the email already exist",
-                data: {},
             });
         }
         const takenField = users[0].email === email ? "email" : "username";
-        return res.json({ message: `the ${takenField} exist`, data: {} });
+        return res.json({ message: `the ${takenField} exist` });
     } catch (err) {
         return res.json({ message: "error " + err.message });
     }
@@ -93,7 +85,7 @@ app.post(
     }),
     async (req, res) => {
         const { username } = req.body;
-        
+        console.log("from the login:  ")
         const user = await User.findOne({ username }).exec();
         req.session.token = jwt.token(
             user.id,
@@ -113,19 +105,18 @@ app.post(
                     username: user.username,
                     role: user.role,
                 },
-                cart: req.session.cart
+                cart: req.session.cart,
             },
         });
     },
 );
 
 app.get("/api/error", (req, res) => {
-    res.json({ message: "the user isn't valide", user: null });
+    res.json({ message: "the user isn't valide", data: {user: null} });
 });
 
 app.post("/api/logout", saveInfoMongo, async (req, res) => {
-    req.session.token = "";
-    req.session.cart = [];
+   req.session.destroy()
     console.log("api/lougoout:  req.sesison: :: ", req.session);
     res.json({ message: "done logout it" });
 });
@@ -146,7 +137,7 @@ app.post("/api/cart/:act", validating, async (req, res) => {
     const { act } = req.params;
     const { productId, username } = req.body;
     let cart = req.session.cart || [];
-  
+
     if (act === "add") {
         // console.log("api/card.add:  ", req.session);
         if (!cart.includes(productId)) cart.push(productId);
@@ -165,7 +156,7 @@ app.post("/api/cart/:act", validating, async (req, res) => {
 });
 
 app.use((err, req, res, next) => {
-    console.log("this is the error handler");
+    console.log("this is the error handler", err);
     console.log(err.message);
     res.json({ message: err.message, data: null });
 });
