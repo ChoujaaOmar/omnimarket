@@ -11,14 +11,13 @@ import { useAuth } from "../context/AuthContext";
 export default function Notification() {
     const [isLeaving, setIsLeaving] = useState(false);
     const auth = useAuth();
-    console.log(auth.notifaction);
     const {
         id = "",
         message = "",
         type = "info",
         position = "bottom-center",
         duration = 3500,
-    } = auth.notifaction;
+    } = auth.notification;
 
     useEffect(() => {
         if (!message) return;
@@ -32,10 +31,10 @@ export default function Notification() {
         return () => {
             clearTimeout(exitTimer);
         };
-    }, [id, message, duration]); // 👈 Change dependency from 'message' to 'id'
+    }, [id, message]); // 👈 Change dependency from 'message' to 'id'
 
     if (!message) return null;
-    const component = (auth.user || auth.notifaction.type === "error") && (
+    const component = (auth.user || auth.notification.type === "error") && (
         <div
             className={`toast-wrapper ${position} ${isLeaving ? "exit" : "enter"}`}
         >

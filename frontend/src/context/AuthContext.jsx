@@ -4,12 +4,12 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [notifaction, setNotifaction] = useState({
+    const [notification, setNotification] = useState({
         id: "",
         message: "",
         type: "info",
-        position : "bottom-center",
-        duration : 3500,
+        position: "bottom-center",
+        duration: 3500,
     });
     const [cart, setCart] = useState([]);
 
@@ -56,8 +56,8 @@ export const AuthProvider = ({ children }) => {
                 login,
                 logout,
                 loading,
-                notifaction,
-                setNotifaction,
+                notification,
+                setNotification,
                 cart,
                 setCart,
             }}

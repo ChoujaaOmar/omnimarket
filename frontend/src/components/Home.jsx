@@ -5,7 +5,7 @@ import { useAuth } from "../context/AuthContext";
 export default function Home() {
     const [products, setProducts] = useState([]);
     const [message, setMessage] = useState("");
-    const { setNotifaction ,user, cart, setCart} = useAuth();
+    const { setNotification ,user, cart, setCart} = useAuth();
     // Fetch products from your API on load
     useEffect(() => {
         async function getProducts() {
@@ -29,7 +29,7 @@ export default function Home() {
             const { data, message } = await api.post(`/api/cart/${act}`, {
                 productId,username: user.username
             });
-             setNotifaction((pre) => {
+             setNotification((pre) => {
                  return {
                      ...pre,
                      id: productId,
