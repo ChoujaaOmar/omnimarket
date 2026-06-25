@@ -7,12 +7,11 @@ import { useAuth } from "../context/AuthContext";
  * @param {string} type - 'success' | 'error' | 'info'
  * @param {string} position - 'top-center' | 'top-right' | 'top-left' | 'bottom-center'
  * @param {number} duration - Time in milliseconds before disappearing (default 3000ms)
- * @param {function} onClose - Callback handler to clear state from parent layout
  */
 export default function Notification() {
     const [isLeaving, setIsLeaving] = useState(false);
     const auth = useAuth();
-    console.log(auth.notifaction);    
+    console.log(auth.notifaction);
     const {
         id = "",
         message = "",
@@ -30,15 +29,10 @@ export default function Notification() {
             setIsLeaving(true);
         }, duration - 300);
 
-        const closeTimer = setTimeout(() => {
-            if (onClose) onClose();
-        }, duration);
-
         return () => {
             clearTimeout(exitTimer);
-            clearTimeout(closeTimer);
         };
-    }, [id, message, duration, onClose]); // 👈 Change dependency from 'message' to 'id'
+    }, [id, message, duration]); // 👈 Change dependency from 'message' to 'id'
 
     if (!message) return null;
     const component = (auth.user || auth.notifaction.type === "error") && (

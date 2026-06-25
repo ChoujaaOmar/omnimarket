@@ -29,7 +29,7 @@ export default function Home() {
             const { data, message } = await api.post(`/api/cart/${act}`, {
                 productId,username: user.username
             });
-             auth.setNotifaction((pre) => {
+             setNotifaction((pre) => {
                  return {
                      ...pre,
                      id: productId,
