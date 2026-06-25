@@ -17,7 +17,7 @@ export default function Navbar() {
     }, [user, navigate]);
 
     return (
-        <nav className="navbar">
+        <nav className={`navbar ${!user? "hideNav" : ""}`}>
             <div className="nav-inner">
                 <div className="nav-logo">
                     My<span>Site</span>
@@ -51,7 +51,6 @@ export default function Navbar() {
                         </NavLink>
                     )}
 
-                 
                     <NavLink
                         to={!user ? "" : "/dashboard"}
                         end

@@ -5,7 +5,7 @@ const router = express.Router();
 const passport = require("../authentication/passport");
 const postgres = require("../databases/pg");
 const jwt = require("../authentication/jwt");
-const {validating}= require("../utils/middlewares")
+const { validating } = require("../utils/middlewares");
 
 router.use(
     cors({
@@ -39,7 +39,14 @@ router.post("/api/register", async (req, res) => {
             );
             return res.json({
                 message: "Registered successfully",
-                data: { user: user || "user not" },
+                data: {
+                    user: {
+                        email: user.email,
+                        username: user.username,
+                        role: user.role,
+                    },
+                    cart: []
+                },
             });
         } else if (users.length > 1) {
             return res.json({
@@ -85,7 +92,7 @@ router.post(
 );
 
 router.get("/api/error", (req, res) => {
-    res.json({ message: "the user isn't valide", data: { user: null } });
+    res.json({ message: "the user isn't valide", data: { user: null , cart: []} });
 });
 
 router.post("/api/logout", async (req, res) => {

@@ -1,30 +1,31 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import RegisterForm from "./components/RegisterForm";
-import LoginForm from "./components/LoginForm";
 import Home from "./components/Home";
 import { useAuth } from "./context/AuthContext";
 import LogoutForm from "./components/Logoutbtn";
 import Navbar from "./components/Navbar";
 import Dashboard from "./components/Dashboard";
 import Notification from "./components/Notification";
+import Form from "./components/form";
 import "./app.css";
-import api from "./Api";
 export default function App() {
-    const auth = useAuth();
+    const { user } = useAuth();
 
     return (
         <div className="app-container">
             <BrowserRouter>
                 <Notification></Notification>
-                <Navbar></Navbar>
+               <Navbar></Navbar>
                 <Routes>
-                    <Route path="/" element={auth.user ? <Home /> : ""} />
-                    <Route path="/login" element={<LoginForm />} />
-                    <Route path="/register" element={<RegisterForm />}></Route>
+                    <Route path="/" element={user ? <Home /> : ""} />
+                    <Route path="/login" element={<Form type="login" />} />
+                    <Route
+                        path="/register"
+                        element={<Form type="register" />}
+                    ></Route>
                     <Route
                         path="/dashboard"
-                        element={auth.user ? <Dashboard /> : ""}
+                        element={user ? <Dashboard /> : ""}
                     ></Route>
                 </Routes>
             </BrowserRouter>

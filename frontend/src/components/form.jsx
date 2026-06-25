@@ -48,7 +48,7 @@ export default function Form({ type = "register" }) {
                 login(data.user);
                 if (data?.cart?.length !== 0) setCart(data.cart);
                 navigate("/");
-                return
+                return;
             }
             throw new Error(
                 message || "Server error. Could not connect to the database",

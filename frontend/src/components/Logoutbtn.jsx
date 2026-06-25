@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import FormField from "./FormField";
 import { Link } from "react-router-dom";
 
-import "./Forms.css";
+import "./Form.css";
 import axios from "axios";
 import api from "../Api";
 import { useAuth } from "../context/AuthContext";
@@ -14,8 +14,17 @@ export default function LogoutBtn() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const data = await api.post("/api/logout", {username: auth.user.username});
+            const data = await api.post("/api/logout", {
+                username: auth.user.username,
+            });
             if (data) {
+                auth.setNotification((pre) => {
+                    return {
+                        ...pre,
+                        id: "",
+                        message: "",
+                    };
+                });
                 auth.logout();
             } else {
                 setError(data.message || "Logout failed.");
@@ -26,7 +35,7 @@ export default function LogoutBtn() {
     };
 
     return (
-        <a  id="logoutBtn" onClick={handleSubmit} >
+        <a id="logoutBtn" onClick={handleSubmit}>
             logout
         </a>
     );
