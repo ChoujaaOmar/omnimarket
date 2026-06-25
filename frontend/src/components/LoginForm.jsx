@@ -22,38 +22,47 @@ export default function LoginForm() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        
+
         try {
             const { data, message } = await api.post("/api/login", formData);
             if (data.user) {
                 auth.login(data.user);
-                auth.setCart([...data.cart])
-                auth.setNotifaction({
-                    id: data.user.username,
-                    message,
-                    type: "success",
-                    position: "top-center",
+                auth.setCart([...data.cart]);
+                auth.setNotifaction((pre) => {
+                    return {
+                        ...pre,
+                        id: data.user.username,
+                        message,
+                        type: "success",
+                        position: "top-center",
+                    };
                 });
                 setFormData({ username: "", password: "" });
                 navigate("/");
             } else {
                 // setError(message || "Login failed.");
-                auth.setNotifaction({
-                    id: null,
-                    message,
-                    type: "error",
-                    position: "top-center",
+
+                auth.setNotifaction((pre) => {
+                    return {
+                        ...pre,
+                        id: "",
+                        message,
+                        type: "error",
+                        position: "top-center",
+                    };
                 });
             }
         } catch (err) {
             // setError("Server error. Could not connect to the database.");
-                    auth.setNotifaction({
-                        id: null,
-                        message:
-                            "Server error. Could not connect to the database",
-                        type: "error",
-                        position: "top-center",
-                    });
+            auth.setNotifaction((pre) => {
+                return {
+                    ...pre,
+                    id: "",
+                    message: "Server error. Could not connect to the database",
+                    type: "error",
+                    position: "top-center",
+                };
+            });
         }
     };
 
@@ -64,7 +73,6 @@ export default function LoginForm() {
                 <p className="form-subtitle">
                     Please enter your details to sign in.
                 </p>
-
 
                 <form onSubmit={handleSubmit} className="form-element">
                     <FormField

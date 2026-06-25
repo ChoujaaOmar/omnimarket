@@ -29,11 +29,15 @@ export default function Home() {
             const { data, message } = await api.post(`/api/cart/${act}`, {
                 productId,username: user.username
             });
-            setNotifaction({
-                id: productId,
-                message: `${message} ${productTitle} `,
-                type: "info",
-            });
+             auth.setNotifaction((pre) => {
+                 return {
+                     ...pre,
+                     id: productId,
+                     message: `${message} ${productTitle} `,
+                     type: "info",
+                     position: "top-center",
+                 };
+             });
             setCart([...data.cart]);
         } catch (e) {
             console.log(e);

@@ -5,9 +5,11 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [notifaction, setNotifaction] = useState({
-        id: null,
+        id: "",
         message: "",
         type: "info",
+        position : "bottom-center",
+        duration : 3500,
     });
     const [cart, setCart] = useState([]);
 

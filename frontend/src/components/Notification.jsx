@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./Notification.css";
-
+import { createPortal } from "react-dom";
+import { useAuth } from "../context/AuthContext";
 /**
  * @param {string} message - The text content to display.
  * @param {string} type - 'success' | 'error' | 'info'
@@ -8,15 +9,17 @@ import "./Notification.css";
  * @param {number} duration - Time in milliseconds before disappearing (default 3000ms)
  * @param {function} onClose - Callback handler to clear state from parent layout
  */
-export default function Notification({
-    message,
-    type = "info",
-    position = "bottom-center",
-    duration = 3000,
-    onClose,
-    id, // 👈 Add the unique ID prop here
-}) {
+export default function Notification() {
     const [isLeaving, setIsLeaving] = useState(false);
+    const auth = useAuth();
+    console.log(auth.notifaction);    
+    const {
+        id = "",
+        message = "",
+        type = "info",
+        position = "bottom-center",
+        duration = 3500,
+    } = auth.notifaction;
 
     useEffect(() => {
         if (!message) return;
@@ -35,11 +38,10 @@ export default function Notification({
             clearTimeout(exitTimer);
             clearTimeout(closeTimer);
         };
-    }, [id, duration, onClose]); // 👈 Change dependency from 'message' to 'id'
+    }, [id, message, duration, onClose]); // 👈 Change dependency from 'message' to 'id'
 
     if (!message) return null;
-
-    return (
+    const component = (auth.user || auth.notifaction.type === "error") && (
         <div
             className={`toast-wrapper ${position} ${isLeaving ? "exit" : "enter"}`}
         >
@@ -55,4 +57,5 @@ export default function Notification({
             </div>
         </div>
     );
+    return createPortal(component, document.querySelector(".app-container"));
 }

@@ -10,26 +10,14 @@ import Dashboard from "./components/Dashboard";
 import Notification from "./components/Notification";
 import "./app.css";
 import api from "./Api";
-
 export default function App() {
     const auth = useAuth();
 
     return (
         <div className="app-container">
             <BrowserRouter>
-                {(auth.user || auth.notifaction.type === "error") && (
-                    <Notification
-                        id={auth.notifaction.id}
-                        message={auth.notifaction.message}
-                        type={auth.notifaction.type}
-                        position={
-                            auth.notifaction.position || "top-left"
-                        } /* Change to 'top-right', etc. to reposition */
-                        duration={3500}
-                    />
-                )}
+                <Notification></Notification>
                 <Navbar></Navbar>
-
                 <Routes>
                     <Route path="/" element={auth.user ? <Home /> : ""} />
                     <Route path="/login" element={<LoginForm />} />

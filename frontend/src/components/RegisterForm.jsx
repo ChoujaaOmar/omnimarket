@@ -32,23 +32,29 @@ export default function RegisterForm() {
            
             if (data) {
                 const { password, ...info } = formData;
-                auth.setNotifaction({
-                    id: null,
-                    message,
-                    type: "success",
-                    position: "top-center",
-                });
+                 auth.setNotifaction((pre) => {
+                     return {
+                         ...pre,
+                         id: null,
+                         message,
+                         type: "success",
+                         position: "top-center",
+                     };
+                 });
                 setFormData({ username: "", email: "", password: "" });
                 auth.login({ ...info, role: "admin" });
                 navigate("/");
             } else {
-                setError(message || "Registration failed.");
-                  auth.setNotifaction({
-                      id: null,
-                      message,
-                      type: "error",
-                      position: "top-center",
-                  });
+                   auth.setNotifaction((pre) => {
+                       return {
+                           ...pre,
+                           id: "",
+                           message,
+                           
+                           type: "error",
+                           position: "top-center",
+                       };
+                   });
             }
         } catch (err) {
             setError("Server error. Could not connect to the database.");
