@@ -214,6 +214,7 @@
     height: 100dvh;
     width: 100%;
     background: var(--home-bg-page);
+    padding-top: 4rem;
 }
 
 body {

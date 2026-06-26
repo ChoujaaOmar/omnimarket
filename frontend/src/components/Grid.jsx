@@ -87,21 +87,18 @@ export default function Grid() {
 
     return (
         <>
-            {/* Main Products Rendering Layout Layer */}
             <div className="grid">
                 {products.map((product, index) => {
                     return (
-        
-                      <div className="product-card-skeleton">
-                        <Card
-                            product={product}
-                            key={product.id}
-                            index={(index + 1) * page}
-                        />
+                        <div key={product.id} className="product-card-skeleton">
+                            <Card
+                                product={product}
+                                key={product.id}
+                                index={(index + 1) * page}
+                            />
                         </div>
                     );
                 })}
-
             </div>
 
             {/* Infinite Scroll Dynamic Marker Boundary */}

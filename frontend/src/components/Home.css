@@ -2,18 +2,16 @@
 
 .home-container {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding:  0rem 1.5rem;
+    padding:  1rem 1.5rem;
     color: var(--home-text-main);
     background-color: var(--home-bg-page);
-    height: 100vh;
+    /* height: 100vh; */
     width: 100%;
-    /* transform: translateY(100px);     */
-}
-/* ::-webkit-scrollbar{
-    width: 0;
-} */
 
-/* Header Section Integration styling */
+}
+::-webkit-scrollbar{
+    width: 0;
+}
 .home-header {
     display: flex;
     justify-content: space-between;
@@ -46,9 +44,8 @@
 
 /* Clean Fluid Inventory Grid Mesh */
    /* ========================================== */ 
-
+/* 
 .home-main{
     height: 100dvh;
 
-
-}
+} */

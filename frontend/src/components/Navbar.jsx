@@ -17,7 +17,7 @@ export default function Navbar() {
     }, [user, navigate]);
 
     return (
-        <nav className={`navbar ${!user? "hideNav" : ""}`}>
+        <nav className={`navbar ${!user ? "hideNav" : ""}`}>
             <div className="nav-inner">
                 <div className="nav-logo">
                     My<span>Site</span>
@@ -41,16 +41,6 @@ export default function Navbar() {
                         <span>Home</span>
                     </NavLink>
 
-                    {user ? (
-                        <div className="nav-logout-wrapper">
-                            <LogoutBtn />
-                        </div>
-                    ) : (
-                        <NavLink to="/login">
-                            <span>Login</span>
-                        </NavLink>
-                    )}
-
                     <NavLink
                         to={!user ? "" : "/dashboard"}
                         end
@@ -67,6 +57,18 @@ export default function Navbar() {
                     >
                         <span>Dashboard</span>
                     </NavLink>
+                    <NavLink to="/profile" className="profile-link">
+                        Profile
+                    </NavLink>
+                    {user ? (
+                        <div className="nav-logout-wrapper">
+                            <LogoutBtn />
+                        </div>
+                    ) : (
+                        <NavLink to="/login">
+                            <span>Login</span>
+                        </NavLink>
+                    )}
                 </div>
             </div>
         </nav>

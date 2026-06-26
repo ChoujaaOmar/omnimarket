@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from "react";
 const AuthContext = createContext(null);
-
+import api from "../Api";
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -12,6 +12,7 @@ export const AuthProvider = ({ children }) => {
         duration: 3500,
     });
     const [cart, setCart] = useState([]);
+    const [products, setProducts] = useState([]);
 
     useEffect(() => {
         const storedUser = sessionStorage.getItem("user");
@@ -19,6 +20,8 @@ export const AuthProvider = ({ children }) => {
             setUser(JSON.parse(storedUser));
         }
         setLoading(false);
+       
+
     }, []);
 
     // 🔌 SILENT WEBSOCKET HANDLER
@@ -60,6 +63,8 @@ export const AuthProvider = ({ children }) => {
                 setNotification,
                 cart,
                 setCart,
+                products,
+                setProducts
             }}
         >
             {!loading && children}

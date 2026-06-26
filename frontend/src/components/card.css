@@ -15,7 +15,6 @@
     background: var(--home-bg-card);
     border: 1px solid var(--home-border-color);
     border-radius: var(--home-radius);
-    padding: 0; /* REMOVED padding here so the image container can touch the edges */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -52,8 +51,8 @@
 transform: scale(1);
 }
 /* Reactive Hover Lifting States */
-.product-card:hover {
-    transform: translateY(-5px);
+.product-card:hover  {
+    transform: translateY(-10px);
     border-color: hsl(217, 16%, 32%);
     box-shadow: var(--home-shadow-lg);
 }

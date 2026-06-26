@@ -90,9 +90,24 @@ router.post(
         });
     },
 );
+router.get("/api/cart", validating, async (req, res) => {
+    const results = await postgres.query("SELECT * FROM products");
+    const cart = req.session.cart;
+    // const carts = results.rows.;
+    const products = results.rows
+        .map((row, index) => {
+            return { ...row, img: imgUrls[index % imgUrls.length] };
+        })
+        
+    const carts = products.filter((r) => cart.includes(r.id));
 
-router.get("/api/error", (req, res) => {
-    res.json({ message: " it is invalide", data: { user: null, cart: [] } });
+    res.json({
+        message: "done",
+        data: {
+            cart: carts,
+            products: products
+        },
+    });
 });
 
 router.post("/api/logout", async (req, res) => {
@@ -152,7 +167,7 @@ router.get("/api/products", validating, async (req, res) => {
         });
     } catch (error) {
         console.error("Database pagination error:", error);
-        res.status(500).json({ message: "Internal server error", data:null });
+        res.status(500).json({ message: "Internal server error", data: null });
     }
 });
 router.post("/api/cart/:act", validating, async (req, res) => {
@@ -172,6 +187,9 @@ router.post("/api/cart/:act", validating, async (req, res) => {
     });
 });
 
+router.get("/api/error", (req, res) => {
+    res.json({ message: " it is invalide", data: { user: null, cart: [] } });
+});
 router.use((err, req, res, next) => {
     console.log("this is the error handler", err);
     res.json({ message: err.message, data: null });
