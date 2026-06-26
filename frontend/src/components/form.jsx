@@ -43,7 +43,7 @@ export default function Form({ type = "register" }) {
         try {
             const { message, data  = null} = await api.post(`/api/${type}`, formData);
             
-            if (data.user) {
+            if (data?.user) {
                 setFormData({ username: "", email: "", password: "" });
                 login(data.user);
                 if (data?.cart?.length !== 0) setCart(data.cart);

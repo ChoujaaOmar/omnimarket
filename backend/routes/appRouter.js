@@ -6,7 +6,7 @@ const passport = require("../authentication/passport");
 const postgres = require("../databases/pg");
 const jwt = require("../authentication/jwt");
 const { validating } = require("../utils/middlewares");
-
+const imgUrls = require("../assets/imageFetch");
 router.use(
     cors({
         origin: function (origin, callback) {
@@ -45,7 +45,7 @@ router.post("/api/register", async (req, res) => {
                         username: user.username,
                         role: user.role,
                     },
-                    cart: []
+                    cart: [],
                 },
             });
         } else if (users.length > 1) {
@@ -92,7 +92,7 @@ router.post(
 );
 
 router.get("/api/error", (req, res) => {
-    res.json({ message: "the user isn't valide", data: { user: null , cart: []} });
+    res.json({ message: " it is invalide", data: { user: null, cart: [] } });
 });
 
 router.post("/api/logout", async (req, res) => {
@@ -108,15 +108,52 @@ router.post("/api/logout", async (req, res) => {
     res.json({ message: "done logout it" });
 });
 router.get("/api/products", validating, async (req, res) => {
-    const results = await postgres.query("SELECT * FROM products");
+    try {
+        // 1. Grab query parameters and set defaults (fallback to page 1, limit 10)
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
 
-    res.json({
-        message: "done",
-        data: {
-            cart: req.session.cart,
-            products: results.rows,
-        },
-    });
+        // Calculate the starting offset point for SQL
+        // e.g., Page 1: (1-1)*10 = 0. Page 2: (2-1)*10 = 10.
+        const offset = (page - 1) * limit;
+
+        // 2. Get the total count of products in your database for frontend math
+        const countResult = await postgres.query(
+            "SELECT COUNT(*) FROM products",
+        );
+        const totalProducts = parseInt(countResult.rows[0].count);
+        const totalPages = Math.ceil(totalProducts / limit);
+
+        // 3. Fetch ONLY the sliced chunk of products using LIMIT and OFFSET
+        const results = await postgres.query(
+            "SELECT * FROM products ORDER BY id LIMIT $1 OFFSET $2",
+            [limit, offset],
+        );
+
+        // 4. Map through the rows and assign image paths exactly as you did before
+        const products = results.rows.map((row, index) => {
+            // Important: offset + index ensures your image cycling doesn't reset on every page load
+            const globalIndex = offset + index;
+            return { ...row, img: imgUrls[globalIndex % imgUrls.length] };
+        });
+
+        // 5. Respond matching the clean data structure your frontend Grid expects
+        res.json({
+            message: "done",
+            data: {
+                cart: req.session.cart || [],
+                products: products || [],
+                pagination: {
+                    currentPage: page,
+                    totalPages: totalPages,
+                    totalProducts: totalProducts,
+                },
+            },
+        });
+    } catch (error) {
+        console.error("Database pagination error:", error);
+        res.status(500).json({ message: "Internal server error", data:null });
+    }
 });
 router.post("/api/cart/:act", validating, async (req, res) => {
     const { act } = req.params;
@@ -130,7 +167,7 @@ router.post("/api/cart/:act", validating, async (req, res) => {
     }
     req.session.cart = cart;
     res.json({
-        message: `${act.toUpperCase()}`,
+        message: `${act.toUpperCase()} | `,
         data: { cart: req.session.cart },
     });
 });

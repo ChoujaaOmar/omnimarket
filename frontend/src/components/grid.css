@@ -1,0 +1,48 @@
+/* Core Grid Alignment configuration */
+.grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Exactly 3 cards per row */
+    width: 100%;
+}
+
+/* Fluid responsive handling for varying device layouts */
+@media (max-width: 1024px) {
+    .grid, .skeleton-loading-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .grid, .skeleton-loading-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* Infinite Loading container utility blocks */
+.infinite-scroll-sentinel {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1.5rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 1000px;
+    transform: translateY(-900px);
+}
+
+.skeleton-loading-row {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+}
+
+.no-more-products-msg {
+    color: var(--home-text-muted, #64748b);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 1rem;
+        align-self: end;
+}

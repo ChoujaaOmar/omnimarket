@@ -1,0 +1,263 @@
+/* ==========================================
+   1. GRID CONTAINER (Add this to your parent grid container class)
+
+
+/* ==========================================
+   2. REFACTORED CARD LAYOUT
+   ========================================== */
+
+/* Premium Card Structural Configurations */
+:root {
+    --price-color: hsl(120, 99%, 60%);
+}
+.product-card {
+    position: relative;
+    background: var(--home-bg-card);
+    border: 1px solid var(--home-border-color);
+    border-radius: var(--home-radius);
+    padding: 0; /* REMOVED padding here so the image container can touch the edges */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--home-shadow-sm);
+    transition: var(--home-transition);
+    overflow: hidden; /* Clips the image top corners perfectly to your card radius */
+}
+
+/* Updated Full-Width Product Image Container */
+.product-image-container {
+    width: 100%;
+    height: 200px; /* Forces a uniform fixed height so cards don't look tall */
+    background: #fff; /* Keeps white backgrounds on product photography clean and consistent */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 0;
+    padding: 0; /* Edge to edge */
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Spans the entire width beautifully without squeezing */
+    transition: transform 0.3s ease;
+}
+
+/* Clean Hover Zoom Effect */
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+.selected-cart:hover .product-image{
+transform: scale(1);
+}
+/* Reactive Hover Lifting States */
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: hsl(217, 16%, 32%);
+    box-shadow: var(--home-shadow-lg);
+}
+
+/* Distinct Selected Cart Highlight Layer */
+.product-card.selected-cart {
+    background: var(--home-bg-card-selected);
+    border-color: var(--home-border-selected);
+    box-shadow:
+        0 0 0 1px var(--home-border-selected),
+        var(--home-shadow-sm);
+}
+
+/* Added internal padding here to make the text align cleanly */
+.product-info {
+    padding: 1.25rem 1.25rem 0 1.25rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    flex-grow: 1; /* Pushes button directly to bottom uniformly if titles stack onto 2 lines */
+}
+.product-info > div{
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+
+}
+
+.product-category {
+    font-size: 0.75rem;
+    color: var(--home-text-muted);
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.75px;
+    display: inline-block;
+    margin-bottom: 0.4rem;
+}
+
+.product-title {
+    font-size: 1em;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--home-text-main);
+    /* Multi-line truncation logic up to 2 lines maximum */
+    display: -webkit-box;
+    /* -webkit-line-clamp: 2; */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-price {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--price-color);
+    margin: 0;
+    padding: 0.2rem 0.5rem;
+    /* background-color: blue; */
+    position: fixed;
+    top: 51%;
+    right: 0;
+    background: var(--home-bg-card);
+    border-radius: 0.5rem 0;
+
+
+
+}
+
+/* Interactive Utility Button Infrastructure */
+.btn {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.7rem 1.25rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--home-transition);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* Standard Purchase Actions (Electric Teal Stream) */
+.btn-success {
+    background-color: var(--home-success-color);
+    color: hsl(222, 25%, 10%);
+    /* Moved spacing into margins so the full-width card is respected */
+    margin: 0 1.25rem 1.25rem 1.25rem;
+    width: calc(100% - 2.5rem);
+    box-shadow: 0 4px 12px hsla(174, 75%, 44%, 0.15);
+}
+
+.btn-success:hover {
+    background-color: var(--home-success-hover);
+    box-shadow: 0 6px 20px hsla(174, 75%, 44%, 0.25);
+}
+
+/* Disabled State for Added Items */
+.btn-success:disabled {
+    background-color: var(--home-success-bg);
+    color: var(--home-success-color);
+    border: 1px solid cubic-bezier(var(--home-success-color));
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Float button adjustments to position perfectly over full-bleed images */
+.btn-card-remove {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 26px;
+    height: 26px;
+    background: rgba(
+        0,
+        0,
+        0,
+        0.5
+    ); /* Semi-transparent dark overlay so it reads perfectly over white/yellow images */
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+    cursor: pointer;
+    line-height: 1;
+    transition: var(--home-transition);
+    z-index: 5;
+}
+
+.btn-card-remove:hover {
+    background-color: hsl(0, 75%, 50%);
+    color: #fff;
+}
+/* Center alignment grid overlay for loading state */
+.image-loader-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(
+        --home-bg-card
+    ); /* Prevents layout flashing by using the theme card color */
+}
+
+/* Hide image layout spacing while parsing */
+.product-image.hidden {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+}
+
+/* Seamless asset appearance */
+.product-image.visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Placeholder Skeleton shape matching the product card design dimensions */
+.product-card-skeleton {
+    background: var(--home-bg-card);
+    border: 1px solid var(--home-border-color);
+    border-radius: var(--home-radius);
+    height: 380px; /* Approximate structural height matching your layout */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--home-shadow-sm);
+}
+
+.product-card-skeleton > article{
+    width: 100%;
+    height: 100%;
+}
+/* Logic rules to handle hiding the actual card without breaking responsive grids */
+.product-card.hidden-frame {
+    display: none !important;
+}
+
+.product-card.revealed {
+    display: flex !important;
+    animation: fadeInCard 0.4s ease-in-out forwards;
+}
+
+/* Premium smooth fade-in animation for when the card displays */
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
