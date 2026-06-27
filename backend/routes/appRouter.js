@@ -19,7 +19,7 @@ router.use(express.json());
 router.use(express.urlencoded({ extended: true }));
 router.use(session);
 
-router.post("/api/register", async (req, res) => {
+router.post("/api/buyer/register", async (req, res) => {
     const { password, email, username } = req.body;
     let user = {};
     try {
@@ -60,7 +60,7 @@ router.post("/api/register", async (req, res) => {
     }
 });
 router.post(
-    "/api/login",
+    "/api/buyer/login",
     passport.authenticate("local", {
         failureRedirect: "/api/error",
         session: false,

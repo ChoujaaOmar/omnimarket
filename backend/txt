@@ -7,7 +7,7 @@ CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
-    role VARCHAR(20) DEFAULT 'buyer'
+    role VARCHAR(20) DEFAULT 'vonder'
 );
 
 CREATE TABLE products (
@@ -21,8 +21,8 @@ CREATE TABLE products (
 -- 3. INSERT USERS & VENDORS
 -- This establishes IDs 1 and 2 as buyers, and 3 and 4 as vendors.
 INSERT INTO users (name, email, role) VALUES
-('Alice Johnson', 'alice@buyer.com', 'buyer'),
-('Bob Smith', 'bob@buyer.com', 'buyer'),
+('Alice Johnson', 'alice@buyer.com', 'vendor'),
+('Bob Smith', 'bob@buyer.com', 'vendor'),
 ('Tech HQ Vendor', 'techhq@vendor.com', 'vendor'),   -- Assigned ID 3
 ('FitLife Vendor', 'fitlife@vendor.com', 'vendor');    -- Assigned ID 4
 

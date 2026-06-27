@@ -29,7 +29,7 @@ const userSchema = new Shema({
     },
     role: {
         type: String,
-        default: "admin",
+        default: "buyer",
         trim: true,
         lowercase: true,
     },

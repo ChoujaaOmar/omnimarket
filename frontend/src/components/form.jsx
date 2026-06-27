@@ -6,14 +6,15 @@ import api from "../Api";
 import "./form.css";
 
 export default function Form({ type = "register" }) {
+    const { login, setCart, setNotification, user } = useAuth();
     const [formData, setFormData] = useState({
         username: "",
         password: "",
         email: "",
     });
-    const { login, setCart, setNotification } = useAuth();
     const FIELDS = ["username", "email", "password"];
     const OTHERTYPE = type === "register" ? "login" : "register";
+
     let ob = {
         title: "Create an Account.",
         subtitle: "Join us today! Please fill in your details.",
@@ -41,8 +42,20 @@ export default function Form({ type = "register" }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const { message, data  = null} = await api.post(`/api/${type}`, formData);
-            
+            const role = user?.role || "buyer";
+            console.log(
+                "from ",
+                type,
+                "   role:  ",
+                role,
+                "     user.role",
+                user?.role,
+            );
+            const { message, data = null } = await api.post(
+                `/api/${role}/${type}`,
+                formData,
+            );
+
             if (data?.user) {
                 setFormData({ username: "", email: "", password: "" });
                 login(data.user);
