@@ -8,7 +8,7 @@ import LogoutBtn from "./Logoutbtn";
 export default function Navbar() {
     const { user } = useAuth();
     const navigate = useNavigate();
-
+    console.log("from nav bar:  ", user)
     useEffect(() => {
         const toRegister = window.location.pathname === "/register";
         if (!user && !toRegister) {
@@ -23,9 +23,9 @@ export default function Navbar() {
                     My<span>Site</span>
                 </div>
 
-                <div className="nav-links">
+              {user?.role ==="buyer" ? <div className="nav-links">
                     <NavLink
-                        to={!user ? "" : "/"}
+                        to={user.role ? "" : "/"}
                         end
                         style={{
                             pointerEvents: !user ? "none" : "auto",
@@ -70,6 +70,35 @@ export default function Navbar() {
                         </NavLink>
                     )}
                 </div>
+              :  <div className="nav-links">
+
+                    <NavLink
+                        to={!user ? "" : "/vendor/dashboard"}
+                        end
+                        style={{
+                            pointerEvents: !user ? "none" : "auto",
+                            opacity: !user ? 0.4 : 1,
+                            cursor: !user ? "not-allowed" : "pointer",
+                        }}
+                        onClick={(e) => {
+                            if (!user) {
+                                e.preventDefault();
+                            }
+                        }}
+                    >
+                        <span>Dashboard</span>
+                    </NavLink>
+                    {user ? (
+                        <div className="nav-logout-wrapper">
+                            <LogoutBtn />
+                        </div>
+                    ) : (
+                        <NavLink to="/login">
+                            <span>Login</span>
+                        </NavLink>
+                    )}
+                </div>
+}
             </div>
         </nav>
     );

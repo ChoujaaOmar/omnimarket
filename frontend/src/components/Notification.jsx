@@ -17,6 +17,7 @@ export default function Notification() {
         type = "info",
         position = "bottom-center",
         duration = 3500,
+        key,
     } = auth.notification;
 
     useEffect(() => {
@@ -31,7 +32,7 @@ export default function Notification() {
         return () => {
             clearTimeout(exitTimer);
         };
-    }, [id, message]); // 👈 Change dependency from 'message' to 'id'
+    }, [id, message, key]); // 👈 Change dependency from 'message' to 'id'
 
     if (!message) return null;
     const component = (auth.user || auth.notification.type === "error") && (

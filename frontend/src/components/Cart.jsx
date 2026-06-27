@@ -2,17 +2,13 @@ import { useAuth } from "../context/AuthContext";
 import api from "../Api";
 import { Link } from "react-router-dom";
 import "./cart.css";
+import { all } from "axios";
+import { useEffect } from "react";
 
 export default function Cart() {
-    const {
-        user,
-        cart: cartItems,
-        setCart,
-        setNotification,
-        products,
-    } = useAuth();
-
-    const totalPrice = cartItems.reduce(
+    const { user, setCart, setNotification, products, cart,setProducts } = useAuth();
+    console.log(products);
+    const totalPrice = products.reduce(
         (acc, item) => acc + parseFloat(item.price || 0),
         0,
     );
@@ -40,21 +36,53 @@ export default function Cart() {
         }
     };
 
+    async function handlePurchase(e) {
+        try {
+            const { data, message } = await api.post(`/api/purchase?id=${e}`);
+
+            if (data?.cart) {
+                setCart(data.cart);
+                setNotification((prev) => ({
+                    ...prev,
+                    id: e,
+                    message: `${message}`,
+                    type: "success",
+                    position: "top-center",
+                }));
+            } else {
+                throw new Error(message);
+            }
+        } catch (err) {
+            setNotification((prev) => ({
+                ...prev,
+                id: e,
+                message: `${err.message}`,
+                type: "error",
+                position: "top-center",
+            }));
+        }
+    }
+    useEffect(() => {
+        async function getCarts() {
+            const { data } = await api.get(`/api/cart`);
+            setCart(data.cart);
+            setProducts(data.products);
+        }
+        getCarts();
+    }, [cart]);
     return (
         <div className="cart-page-container">
             <div className="cart-header">
                 <h2>Your Shopping Cart</h2>
-                <span className="cart-count-pill">
-                    {cartItems.length} items
-                </span>
+                <span className="cart-count-pill">{products.length} items</span>
             </div>
 
-            {cartItems.length === 0 ? (
+            {products.length === 0 ? (
                 // Empty Cart UI View
                 <div className="empty-cart-state">
                     <div className="empty-cart-icon">🛒</div>
                     <p>Your shopping cart is currently empty.</p>
-                    <Link to="/profile" className="continue-shopping-btn">
+                    <Link to="/" className="continue-shopping-btn">
                         &larr; Go Back To Shop
                     </Link>
                 </div>
@@ -63,7 +91,7 @@ export default function Cart() {
                 <div className="cart-layout">
                     {/* Left Column: Product Rows */}
                     <div className="cart-items-list">
-                        {cartItems.map((item) => (
+                        {products.map((item) => (
                             <div key={item.id} className="cart-item-row">
                                 <div className="cart-item-img-frame">
                                     <img
@@ -88,13 +116,20 @@ export default function Cart() {
                                 </div>
 
                                 <button
+                                    className="cart-item-purchase-btn"
+                                    onClick={() => handlePurchase(item.id)}
+                                    aria-label="Remove item"
+                                >
+                                    Purchase
+                                </button>
+                                <button
                                     className="cart-item-remove-btn"
                                     onClick={() =>
                                         handleRemove(item.id, item.title)
                                     }
                                     aria-label="Remove item"
                                 >
-                                    &times;
+                                    Remove
                                 </button>
                             </div>
                         ))}
@@ -124,9 +159,7 @@ export default function Cart() {
 
                         <button
                             className="checkout-action-btn"
-                            onClick={() =>
-                                alert("Proceeding to payment Gateway...")
-                            }
+                            onClick={() => handlePurchase("all")}
                         >
                             Proceed to Checkout
                         </button>

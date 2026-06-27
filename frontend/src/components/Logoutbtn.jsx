@@ -13,6 +13,8 @@ export default function LogoutBtn() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        console.log(auth.user)
+        if (auth.user.role === "vendor") return auth.logout();
         try {
             const data = await api.post("/api/logout", {
                 username: auth.user.username,

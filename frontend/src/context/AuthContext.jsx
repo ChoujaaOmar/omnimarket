@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
         position: "bottom-center",
         duration: 3500,
     });
-    const [cart, setCart] = useState([]);
+    const [cart, setcart] = useState([]);
     const [products, setProducts] = useState([]);
 
     useEffect(() => {
@@ -20,8 +20,6 @@ export const AuthProvider = ({ children }) => {
             setUser(JSON.parse(storedUser));
         }
         setLoading(false);
-       
-
     }, []);
 
     // 🔌 SILENT WEBSOCKET HANDLER
@@ -32,7 +30,8 @@ export const AuthProvider = ({ children }) => {
             ws.send(
                 JSON.stringify({
                     type: "IDENTIFY",
-                    username: user.username,
+                    username: user?.username || null,
+                    role: user?.role || null,
                 }),
             );
         };
@@ -41,15 +40,28 @@ export const AuthProvider = ({ children }) => {
         };
     }, [user]);
 
-    const login = (userData) => {
+    const login = (userData, c) => {
         setUser(userData);
+        setcart(c);
         sessionStorage.setItem("user", JSON.stringify(userData));
+        sessionStorage.setItem("cart", JSON.stringify(c));
     };
+    const setCart = (c) => {
+        setcart(c);
+        sessionStorage.setItem("cart", JSON.stringify(c));
+    };
+    async function getCarts() {
+        const { data } = await api.get(`/api/cart`);
+        setCart(data.cart);
+        setProducts(data.products);
+    }
 
     const logout = () => {
         setUser(null);
+        setCart([]);
         // 🧼 Wipe out the specific session key
         sessionStorage.removeItem("user");
+        sessionStorage.removeItem("cart");
     };
 
     return (
@@ -64,7 +76,8 @@ export const AuthProvider = ({ children }) => {
                 cart,
                 setCart,
                 products,
-                setProducts
+                setProducts,
+                getCarts
             }}
         >
             {!loading && children}

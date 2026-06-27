@@ -1,0 +1,212 @@
+/* Core Layout Container */
+.vendor-dashboard-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 1rem 1.5rem;
+    color: var(--home-text-main);
+    background-color: var(--home-bg-page);
+    width: 100%;
+}
+
+/* Master Layout Header Panel */
+.vendor-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--home-border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Dashboard Framework Columns Split */
+.vendor-dashboard-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2rem;
+    align-items: start;
+    width: 100%;
+}
+
+.vendor-profile-side {
+    position: sticky;
+    top: 1rem;
+}
+
+.profile-card {
+    background-color: var(--home-bg-card, #0f172a);
+    border: 1px solid var(--home-border-color, #334155);
+    border-radius: var(--home-radius, 12px);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 56px;
+    height: 56px;
+    background: rgba(20, 184, 166, 0.1);
+    border: 1px solid var(--home-success-color, #14b8a6);
+    color: var(--home-success-color, #14b8a6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.profile-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    color: var(--home-text-main, #f8fafc);
+}
+
+.profile-id {
+    font-size: 0.8rem;
+    color: var(--home-text-muted, #64748b);
+    margin: 0 0 1.25rem 0;
+}
+
+.profile-meta-row {
+    width: 100%;
+    border-top: 1px solid var(--home-border-color, #334155);
+    padding-top: 1rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.meta-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--home-text-muted, #64748b);
+    font-weight: 700;
+}
+
+.meta-value {
+    font-size: 0.85rem;
+    color: var(--home-text-main, #f8fafc);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Operational Badges and Labels */
+.brand-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.75px;
+    margin: 0;
+    background: linear-gradient(135deg, var(--home-text-main), var(--home-text-muted));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.25px;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: var(--home-text-main);
+}
+
+.vendor-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--home-border-color, #334155);
+    padding: 0.4rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge-dot {
+    width: 7px;
+    height: 7px;
+    background-color: var(--home-success-color, #14b8a6);
+    border-radius: 50%;
+}
+
+/* Products Grid Mesh Blocks */
+.products-grid-mesh {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.product-card {
+    background-color: var(--home-bg-card, #0f172a);
+    border: 1px solid var(--home-border-color, #334155);
+    border-radius: var(--home-radius, 12px);
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.product-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow: hidden;
+}
+
+.product-category {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--home-success-color, #14b8a6);
+    letter-spacing: 0.5px;
+}
+
+.product-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--home-text-main, #f8fafc);
+    margin: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-sku {
+    font-size: 0.75rem;
+    color: var(--home-text-muted, #64748b);
+}
+
+.product-price-tag {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--home-text-main, #f8fafc);
+    white-space: nowrap;
+}
+
+.empty-inventory {
+    background: rgba(255, 255, 255, 0.01);
+    border: 2px dashed var(--home-border-color, #334155);
+    border-radius: var(--home-radius, 12px);
+    padding: 3rem;
+    text-align: center;
+    color: var(--home-text-muted, #64748b);
+}
+
+/* Component Breakpoints Configuration */
+@media (max-width: 768px) {
+    .vendor-dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+    .vendor-profile-side {
+        position: static;
+    }
+}
