@@ -129,7 +129,6 @@ router.get("/api/products", validating, async (req, res) => {
         const limit = parseInt(req.query.limit) || 10;
 
         // Calculate the starting offset point for SQL
-        // e.g., Page 1: (1-1)*10 = 0. Page 2: (2-1)*10 = 10.
         const offset = (page - 1) * limit;
 
         // 2. Get the total count of products in your database for frontend math
