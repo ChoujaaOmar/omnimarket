@@ -17,7 +17,6 @@ export default function Cart() {
         0,
     );
 
-    // 3. Dedicated handler to remove a product from the cart via API
     const handleRemove = async (productId, productTitle) => {
         try {
             const { data, message } = await api.post(`/api/cart/remove`, {
