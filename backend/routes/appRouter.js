@@ -94,8 +94,7 @@ router.post(
     },
 );
 router.post("/api/purchase", async (req, res) => {
-    const { id: productIds } = req.query;
-    console.log("where in api:purchase, ", productIds);
+    const { id: productIds, u: username } = req.query;
     let cart = req.session.cart;
     if (!productIds || productIds.length === 0) return;
     if (productIds === "all") {
@@ -109,12 +108,11 @@ router.post("/api/purchase", async (req, res) => {
 
         try {
             const results = await postgres.query(queryText, cart);
-            console.log("Updated products successfully:", results.rows);
             req.session.cart = [];
-            // const result = await User.findOneAndUpdate(
-            //     { username },
-            //     { $set: { cart: cart } },
-            // // );
+            const result = await User.findOneAndUpdate(
+                { username },
+                { $set: { cart: [] } },
+            );
             return res.json({
                 message: "done",
                 data: {
@@ -136,16 +134,16 @@ router.post("/api/purchase", async (req, res) => {
             const results = await postgres.query(queryText, [
                 parseInt(productIds),
             ]);
-            
+
             // console.log("Updated products successfully:", results.rows);
 
             // console.log("before" , req.session.cart)
             req.session.cart = cart.filter((c) => c !== parseInt(productIds));
-        //    console.log("after" , req.session.cart)
-            // const result = await User.findOneAndUpdate(
-            //     { username },
-            //     { $set: { cart: cart } },
-            // // );
+            //    console.log("after" , req.session.cart)
+            const result = await User.findOneAndUpdate(
+                { username },
+                { $set: { cart: req.session.cart } },
+            );
             return res.json({
                 message: "done",
                 data: {
@@ -178,6 +176,7 @@ router.post("/api/vendor/register", async (req, res) => {
         data: {
             user: { ...results.rows[0], role: "vendor" },
             cart: [],
+            products: [],
         },
     });
 });
@@ -193,6 +192,7 @@ router.post("/api/vendor/login", async (req, res) => {
     );
 
     if (results.rows.length === 0) {
+        console.log("hihjhdfgoigdljdfflsdkfsdkl,f;");
         res.redirect("/api/error");
     } else {
         const { hash, ...user } = results.rows[0];
@@ -213,11 +213,13 @@ router.post("/api/vendor/login", async (req, res) => {
         `,
             [results.rows[0].id],
         );
+        // console.log("from/appi/vendor/loing", products.rows);
         res.json({
             message: "seccussfully login!",
             data: {
                 user: user,
-                cart: products.rows,
+                cart: [],
+                products: products.rows,
             },
         });
     }

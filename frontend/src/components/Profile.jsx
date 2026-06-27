@@ -4,7 +4,7 @@ import "./profile.css";
 import { useEffect } from "react";
 import api from "../Api";
 export default function Profile() {
-    const { user, cart, setCart, setProducts, products } = useAuth();
+    const { user, cart, setCart, setProducts } = useAuth();
     // Guard state in case user isn't logged in yet
     if (!user) {
         return (
@@ -16,12 +16,12 @@ export default function Profile() {
         );
     }
     useEffect(() => {
-       
- async function getCarts() {
-        const { data } = await api.get(`/api/cart`);
-        setCart(data.cart);
-        setProducts(data.products);
-    }
+        async function getCarts() {
+            const { data } = await api.get(`/api/cart`);
+            setCart(data.cart);
+            setProducts(data.products)
+        }
+
         getCarts();
     }, []);
     return (
@@ -61,7 +61,7 @@ export default function Profile() {
                     <p>You have compiled items ready for purchase.</p>
                 </div>
                 <div className="stats-count-badge">
-                    {products ? products.length : 0}
+                    {cart ? cart.length : 0}
                 </div>
             </div>
 

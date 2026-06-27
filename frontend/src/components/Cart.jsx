@@ -38,7 +38,7 @@ export default function Cart() {
 
     async function handlePurchase(e) {
         try {
-            const { data, message } = await api.post(`/api/purchase?id=${e}`);
+            const { data, message } = await api.post(`/api/purchase?id=${e}&u=${user.username}`);
 
             if (data?.cart) {
                 setCart(data.cart);

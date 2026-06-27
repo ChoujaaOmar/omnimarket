@@ -8,7 +8,6 @@ import LogoutBtn from "./Logoutbtn";
 export default function Navbar() {
     const { user } = useAuth();
     const navigate = useNavigate();
-    console.log("from nav bar:  ", user)
     useEffect(() => {
         const toRegister = window.location.pathname === "/register";
         if (!user && !toRegister) {

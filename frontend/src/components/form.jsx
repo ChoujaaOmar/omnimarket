@@ -58,7 +58,7 @@ export default function Form({ type = "register" }) {
                 `/api/${role}/${type}`,
                 formData,
             );
-            // console.log("data from form", data);
+            console.log("data from form", data);
             if (data?.user) {
                 setFormData({
                     username: "",
@@ -66,8 +66,7 @@ export default function Form({ type = "register" }) {
                     password: "",
                     role: "",
                 });
-
-                if (data?.cart?.length !== 0) login(data.user, data.cart);
+                login(data.user, data.cart, data.products);
                 if (data.user.role === "vendor")
                     return navigate("/vendor/dashboard");
                 navigate(`/`);
