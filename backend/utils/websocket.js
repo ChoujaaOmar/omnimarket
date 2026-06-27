@@ -1,10 +1,9 @@
 const { User, session } = require("../databases/mongo");
 const pendingDestructions = new Map();
- 
- 
- const webSocket = (ws, req) => {
-    let clientSessionId = null;
 
+const webSocket = (ws, req) => {
+    let clientSessionId = null;
+    // console.log("websocket : req ");
     session(req, {}, () => {
         clientSessionId = req.sessionID;
         if (clientSessionId && pendingDestructions.has(clientSessionId)) {
@@ -18,6 +17,7 @@ const pendingDestructions = new Map();
             const message = JSON.parse(rawData.toString());
             if (message.type === "IDENTIFY") {
                 ws.username = message.username;
+                ws.role = message.role || "buyer";
             }
         } catch (e) {
             console.error("Error parsing socket message:", e);
@@ -26,8 +26,7 @@ const pendingDestructions = new Map();
 
     ws.on("close", () => {
         const usernameToCleanup = ws.username;
-
-        if (!clientSessionId || !usernameToCleanup) {
+        if (!clientSessionId || !usernameToCleanup || !(ws.role === "buyer")) {
             return;
         }
 
@@ -37,7 +36,6 @@ const pendingDestructions = new Map();
                 clientSessionId,
                 async (err, currentSession) => {
                     if (err || !currentSession) {
-    
                         pendingDestructions.delete(clientSessionId);
                         return;
                     }
@@ -67,7 +65,6 @@ const pendingDestructions = new Map();
         // Track this specific timer by the session ID string key
         pendingDestructions.set(clientSessionId, timer);
     });
+};
 
-}
-
-module.exports = webSocket
+module.exports = webSocket;

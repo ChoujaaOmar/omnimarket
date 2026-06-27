@@ -10,6 +10,7 @@ import Form from "./components/form";
 import Profile from "./components/Profile";
 import "./app.css";
 import Cart from "./components/Cart";
+import VendorDashBoard from "./components/VendorDashboard";
 export default function App() {
     const { user } = useAuth();
 
@@ -19,7 +20,9 @@ export default function App() {
                 <Notification></Notification>
                 <Navbar></Navbar>
                 <Routes>
-                    <Route path="/" element={user ? <Home /> : ""} />
+                    <Route path="/" element={<Home />} />
+                    <Route path="/vendor/dashboard" element={<VendorDashBoard />} />
+
                     <Route path="/login" element={<Form type="login" />} />
                     <Route
                         path="/register"
@@ -33,11 +36,7 @@ export default function App() {
                         path="/profile"
                         element={user ? <Profile /> : ""}
                     ></Route>
-                    <Route
-                        path="/cart"
-                        element={user ? < Cart /> : ""}
-                    ></Route>
-
+                    <Route path="/cart" element={user ? <Cart /> : ""}></Route>
                 </Routes>
             </BrowserRouter>
         </div>

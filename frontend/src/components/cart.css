@@ -104,11 +104,11 @@
     margin: 0;
 }
 
-.cart-item-remove-btn {
+.cart-item-remove-btn , .cart-item-purchase-btn {
     background: transparent;
     border: none;
     color: var(--home-text-muted);
-    font-size: 1.5rem;
+    font-size: 1rem;
     cursor: pointer;
     padding: 0.5rem;
     line-height: 1;
@@ -117,6 +117,9 @@
 
 .cart-item-remove-btn:hover {
     color: hsl(0, 75%, 50%);
+}
+.cart-item-purchase-btn:hover{
+     color: hsl(133, 75%, 50%);
 }
 
 /* Right Summary Pricing Box layout style */

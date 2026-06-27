@@ -11,7 +11,7 @@ export default function Form({ type = "register" }) {
         username: "",
         password: "",
         email: "",
-        role: "",
+        role: "buyer",
     });
 
     const FIELDS = ["username", "password", "email"];
@@ -49,7 +49,6 @@ export default function Form({ type = "register" }) {
             }));
         }
     };
-
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
@@ -59,7 +58,7 @@ export default function Form({ type = "register" }) {
                 `/api/${role}/${type}`,
                 formData,
             );
-            console.log("data from form", data);
+            // console.log("data from form", data);
             if (data?.user) {
                 setFormData({
                     username: "",
@@ -67,9 +66,11 @@ export default function Form({ type = "register" }) {
                     password: "",
                     role: "",
                 });
-                // login(data.user);
-                // if (data?.cart?.length !== 0) setCart(data.cart);
-                // navigate(`/${type}`);
+
+                if (data?.cart?.length !== 0) login(data.user, data.cart);
+                if (data.user.role === "vendor")
+                    return navigate("/vendor/dashboard");
+                navigate(`/`);
                 return;
             }
             throw new Error(

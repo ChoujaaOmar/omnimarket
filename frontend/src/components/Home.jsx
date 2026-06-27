@@ -6,8 +6,8 @@ import Spinner from "./Spinner";
 import Grid from "./Grid";
 import { NavLink } from "react-router-dom";
 export default function Home() {
-    const { user } = useAuth();
-
+    const { user, cart } = useAuth();
+    console.log("from home;: " , user)
     return (
         <>
             {user && (
@@ -18,7 +18,8 @@ export default function Home() {
                     <main className="home-main">
                         <h2 className="section-title">Available Inventory</h2>
                         <Grid />
-                    </main>
+                    </main> 
+                   
                 </div>
             )}
         </>
