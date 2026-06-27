@@ -7,6 +7,8 @@ const postgres = require("../databases/pg");
 const jwt = require("../authentication/jwt");
 const { validating } = require("../utils/middlewares");
 const imgUrls = require("../assets/imageFetch");
+
+const hashFunc = require("../utils/hashFunc");
 router.use(
     cors({
         origin: function (origin, callback) {
@@ -90,22 +92,43 @@ router.post(
         });
     },
 );
+router.post("/api/vendor/register", async (req, res) => {
+    const { username, email, password, role } = req.body;
+
+    // console.log("I'm hreeren in the vendor : "  , req.body)
+
+    const hash = await hashFunc(password);
+    const results = await postgres.query(
+        `
+            INSERT INTO vendors (username, email, hash)
+            VALUES ($1, $2, $3)
+            RETURNING id, username, email;
+        `,
+        [username, email, hash],
+    );
+
+    res.json({
+        message: "seccufully registered!",
+        data: {
+            user: { ...results.rows[0], role: "vendor" },
+        },
+    });
+});
 router.get("/api/cart", validating, async (req, res) => {
     const results = await postgres.query("SELECT * FROM products");
     const cart = req.session.cart;
     // const carts = results.rows.;
-    const products = results.rows
-        .map((row, index) => {
-            return { ...row, img: imgUrls[index % imgUrls.length] };
-        })
-        
+    const products = results.rows.map((row, index) => {
+        return { ...row, img: imgUrls[index % imgUrls.length] };
+    });
+
     const carts = products.filter((r) => cart.includes(r.id));
 
     res.json({
         message: "done",
         data: {
             cart: carts,
-            products: products
+            products: products,
         },
     });
 });

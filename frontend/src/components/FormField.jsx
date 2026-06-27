@@ -12,7 +12,7 @@ export default function FormField({
 }) {
     return (
         <div className="form-group">
-            <label htmlFor={id}>{label}</label>
+           {label !== "Email" && <label htmlFor={id}>{label}</label>}
             <input
                 id={id}
                 name={name}

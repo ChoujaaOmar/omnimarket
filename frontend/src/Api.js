@@ -26,7 +26,7 @@ class Api {
         try {
             // axios.post takes (url, body, config)
             const { data } = await this.client.post(endpoint, body, config);
-            
+    
             return data;
         } catch (error) {
             console.error("Error posting data:", error);

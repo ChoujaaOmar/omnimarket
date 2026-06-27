@@ -17,7 +17,6 @@ export default function Home() {
                     </header>
                     <main className="home-main">
                         <h2 className="section-title">Available Inventory</h2>
-
                         <Grid />
                     </main>
                 </div>

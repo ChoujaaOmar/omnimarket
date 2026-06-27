@@ -2,7 +2,7 @@
 .auth-page-wrapper {
     display: flex;
     justify-content: center;
-    /* position: absolute; */
+    position: relative;
     align-items: center;
     height: 100%;
     background-color: var(--form-bg-page);
@@ -11,7 +11,8 @@
     padding: 1.5rem;
     box-sizing: border-box;
     width: 100%;
-    transform: translateY(-10px);
+    /* transform: translateY(-60px); */
+    bottom: 20px;
 }
 
 /* Elegant High-End Structural Card Shell */
@@ -170,5 +171,31 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* Container splits the workspace into 2 equal columns */
+.form-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 1rem;
+    width: 100%;
+}
+
+/* Row 1: Item 1 (Username) and Item 2 (Password) naturally take up 1 column each side-by-side */
+
+/* Row 2: Force the 3rd child (Email) to break the grid line and span full width */
+.form-fields-grid > div:nth-child(3) {
+    grid-column: span 2;
+}
+
+/* Responsive fallback: Collapse everything into a clean single column on mobile screens */
+@media (max-width: 520px) {
+    .form-fields-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .form-fields-grid > div:nth-child(3) {
+        grid-column: span 1;
     }
 }
