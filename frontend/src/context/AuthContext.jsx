@@ -8,7 +8,7 @@ export const AuthProvider = ({ children }) => {
         id: "",
         message: "",
         type: "info",
-        position: "bottom-center",
+        position: "top-center",
         duration: 3500,
     });
     const [cart, setcart] = useState([]);
@@ -62,7 +62,7 @@ export const AuthProvider = ({ children }) => {
         sessionStorage.setItem("user", JSON.stringify(userData));
         sessionStorage.setItem("cart", JSON.stringify(c));
         sessionStorage.setItem("products", JSON.stringify(p));
-        getStorage()
+        getStorage();
     };
     async function getCarts() {
         const { data } = await api.get(`/api/cart`);
@@ -94,7 +94,7 @@ export const AuthProvider = ({ children }) => {
                 products,
                 setProducts,
                 getCarts,
-                getStorage
+                getStorage,
             }}
         >
             {!loading && children}

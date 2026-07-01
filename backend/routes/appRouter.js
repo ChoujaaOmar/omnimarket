@@ -38,6 +38,7 @@ router.post("/api/buyer/register", async (req, res) => {
                 user.username,
                 user.role,
                 user.email,
+
                 user.id,
             );
             return res.json({
@@ -214,6 +215,13 @@ router.post("/api/vendor/login", async (req, res) => {
             [results.rows[0].id],
         );
         // console.log("from/appi/vendor/loing", products.rows);
+        req.session.token = jwt.token(
+            results.rows[0].id,
+            results.rows[0].username,
+            "vendor",
+            results.rows[0].email,
+            results.rows[0].id,
+        );
         res.json({
             message: "seccussfully login!",
             data: {
@@ -224,6 +232,66 @@ router.post("/api/vendor/login", async (req, res) => {
         });
     }
 });
+router.post("/api/vendor/addProduct", validating, async (req, res) => {
+    const { title, price, category, amount_available, vendor_id } = req.body;
+    const results = await postgres.query(
+        "INSERT INTO products (title, price, category, amount_available, vendor_id) VALUES ($1, $2, $3, $4, $5) RETURNING *;",
+        [title, price, category, amount_available, vendor_id],
+    );
+    console.log(
+        "from api/vendor/addProduct:results de rows:    ",
+        results.rows,
+    );
+    res.json({
+        message: "added successfully",
+        data: {
+            product: results.rows[0],
+        },
+    });
+});
+router.post("/api/vendor/deleteProduct", validating, async (req, res) => {
+    try {
+        const deleteQuery = `DELETE FROM products WHERE id = $1 RETURNING *;`;
+        const deleteRes = await postgres.query(deleteQuery, [req.body.id]);
+
+        console.log(
+            "from api/vendor/deleteProduct:results de rows:    ",
+            deleteRes.rows,
+        );
+        res.json({
+            message: "deleted successfully",
+            data: {
+                product: deleteRes.rows[0],
+            },
+        });
+    } catch (error) {
+        console.error("Error deleting product:", error);
+        res.status(500).json({ message: "Internal server error", data: null });
+    }
+});
+router.post("/api/vendor/updateProduct", validating, async (req, res) => {
+    try {
+        const { id, title, price, category, amount_available } = req.body.product;
+        const results = await postgres.query(
+            "UPDATE products SET title = $2, price = $3, category = $4, amount_available = $5 WHERE id = $1 RETURNING *;",
+            [id, title, price, category, amount_available],
+        );
+        console.log(
+            "from api/vendor/updateProduct:results de rows:    ",
+            results.rows,
+        );
+        res.json({
+            message: "updated successfully",
+            data: {
+                product: results.rows[0],
+            },
+        });
+    } catch (error) {
+        console.error("Error updating product:", error);
+        res.status(500).json({ message: "Internal server error", data: null });
+    }
+});
+
 router.get("/api/cart", validating, async (req, res) => {
     const results = await postgres.query(
         "SELECT * FROM products WHERE amount_available > 0",

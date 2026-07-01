@@ -2,20 +2,26 @@ import React from "react";
 import "./vendorDashboard.css";
 import { useAuth } from "../context/AuthContext";
 import { useEffect } from "react";
+import VendorProductCard from "./VendorProductCard";
+import { useNavigate } from "react-router-dom";
 export default function VendorDashboard() {
     const { user, products, getStorage } = useAuth();
-    // useEffect(() => {
-    //     getStorage();
-    // }, []);
+const navigate = useNavigate();
+
+    function getFrom() {
+
+        navigate("/vendor/form");
+    }
+
     return (
         <>
             {user && (
                 <div className="vendor-dashboard-container">
                     <header className="vendor-dashboard-header">
                         <h1 className="brand-title">Vendor Central</h1>
-                        <div className="vendor-badge">
+                        <div className="vendor-badge" onClick={getFrom}>
                             <span className="badge-dot"></span>
-                            {user.role} Dashboard
+                            add Products
                         </div>
                     </header>
 
@@ -56,29 +62,14 @@ export default function VendorDashboard() {
                             ) : (
                                 <div className="products-grid-mesh">
                                     {products.map((product) => (
-                                        <div
+                                        <VendorProductCard
                                             key={product.id}
-                                            className="product-card"
-                                        >
-                                            <div className="product-meta">
-                                                <span className="product-category">
-                                                    {product.category}
-                                                </span>
-                                                <h3 className="product-title">
-                                                    {product.title}
-                                                </h3>
-                                                <span className="product-sku">
-                                                    ID: {product.id}
-                                                </span>
-                                            </div>
-                                            <div className="product-price-tag">
-                                                $
-                                                {parseFloat(
-                                                    product.price,
-                                                ).toFixed(2)}
-                                            </div>
-                                        </div>
+                                            product={product}
+                                        />
                                     ))}
+                                    <button className="vendor-dashboard-product-card addProduct-btn" onClick={getFrom}>
+                                     <span className="addProduct-icon">+</span>
+                                    </button>
                                 </div>
                             )}
                         </section>

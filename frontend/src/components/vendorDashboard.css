@@ -9,6 +9,7 @@
 
 /* Master Layout Header Panel */
 .vendor-dashboard-header {
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -127,8 +128,13 @@
     font-size: 0.8rem;
     font-weight: 600;
     text-transform: capitalize;
+    cursor: pointer;
 }
-
+.vendor-badge:hover {
+    background: rgba(20, 184, 166, 0.1);
+    border-color: var(--home-success-color, #14b8a6);
+    color: var(--home-success-color, #14b8a6);
+}
 .badge-dot {
     width: 7px;
     height: 7px;
@@ -209,4 +215,67 @@
     .vendor-profile-side {
         position: static;
     }
+}
+/* Layout container for the action buttons */
+.product-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Base button setup */
+.action-btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Adjust Stock Button (Muted outline style) */
+.adjust-btn {
+    background-color: transparent;
+    border-color: var(--home-border-color, #334155);
+    color: var(--home-text-main, #f8fafc);
+}
+
+.adjust-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--home-text-muted, #64748b);
+}
+
+/* Delete Button (Subtle red alert style) */
+.delete-btn {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.delete-btn:hover {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+.addProduct-btn{
+   
+    color: #ffffff;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+.addProduct-icon{
+    
+    font-size: 3rem;
+    font-weight: 800;
+}
+.addProduct-btn:hover{
+    background-color: rgba(20, 184, 166, 0.1);
+    border-color: var(--home-success-color, #14b8a6);
+    color: var(--home-success-color, #14b8a6);
+    transform: translateY(-2px);
+    transition: transform 0.2s;
 }

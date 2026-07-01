@@ -33,18 +33,20 @@ export default function Card({ product, index }) {
         <>
             <article
                 key={product.id}
-                className={`product-card ${isSelected ? "selected-cart" : ""} ${
+                className={`vendor-dashboard-product-card ${isSelected ? "selected-cart" : ""} ${
                     isFullyLoaded ? "revealed" : "hidden-frame"
                 }`}
             >
+                {/* Hidden loading hook */}
                 <img
                     src={product.img || "https://via.placeholder.com/300"}
                     alt=""
                     style={{ display: "none" }}
                     onLoad={() => setIsFullyLoaded(true)}
-                    onError={() => setIsFullyLoaded(true)} // Fail gracefully if path breaks
+                    onError={() => setIsFullyLoaded(true)}
                 />
 
+                {/* Absolute Floating Remove Cross Button */}
                 {isSelected && (
                     <button
                         onClick={() =>
@@ -58,32 +60,53 @@ export default function Card({ product, index }) {
                     </button>
                 )}
 
-                <div className="product-image-container">
-                    <img
-                        src={product.img || "https://via.placeholder.com/300"}
-                        alt={product.title}
-                        className="product-image"
-                    />
+                {/* ROW 1: Image & Metadata Side-by-Side inline */}
+                <div className="card-top-row">
+                    <div className="product-image-wrapper">
+                        <img
+                            src={
+                                product.img || "https://via.placeholder.com/300"
+                            }
+                            alt={product.title}
+                            className="product-display-img"
+                        />
+                    </div>
+
+                    <div className="product-meta-inline">
+                        <span className="product-category">
+                            {product.category}
+                        </span>
+                        <h3 className="product-title">
+                            {product.title
+                                ? product.title.split(" ").slice(0, 2).join(" ")
+                                : "No Title"}
+                        </h3>
+                        {/* NEW DESCRIPTION ELEMENT */}
+                        <p className="product-description">
+                            {product.description !== " "|| "No description provided."}
+                        </p>
+                    </div>
                 </div>
 
-                <div className="product-info">
-                    <h3 className="product-title">
-                        {product.title
-                            ? product.title.split(" ").slice(0, 2).join(" ")
-                            : "No Title"}
+                {/* ROW 2: Price Positioned Right Beneath the Image block */}
+                <div className="card-middle-row">
+                    <h3>
+                        ${parseFloat(product.price).toFixed(2)}
                     </h3>
-
-                    <span className="product-category">{product.category}</span>
-                    <p className="product-price">${product.price}</p>
                 </div>
 
-                <button
-                    onClick={() => manageCart("add", product.id, product.title)}
-                    className="btn btn-success"
-                    disabled={isSelected}
-                >
-                    {isSelected ? "Added to Cart" : "Add to Cart"}
-                </button>
+                {/* ROW 3: Purchase Action Strip at the bottom */}
+                <div className="card-bottom-row">
+                    <button
+                        onClick={() =>
+                            manageCart("add", product.id, product.title)
+                        }
+                        className={`action-btn cart-submit-btn ${isSelected ? "in-cart" : ""}`}
+                        disabled={isSelected}
+                    >
+                        {isSelected ? "Added to Cart" : "Add to Cart"}
+                    </button>
+                </div>
             </article>
         </>
     );

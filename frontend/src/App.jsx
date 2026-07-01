@@ -11,6 +11,7 @@ import Profile from "./components/Profile";
 import "./app.css";
 import Cart from "./components/Cart";
 import VendorDashBoard from "./components/VendorDashboard";
+import ProductForm from "./components/ProductForm";
 export default function App() {
     const { user } = useAuth();
 
@@ -21,8 +22,14 @@ export default function App() {
                 <Navbar></Navbar>
                 <Routes>
                     <Route path="/" element={<Home />} />
-                    <Route path="/vendor/dashboard" element={<VendorDashBoard />} />
-
+                    <Route
+                        path="/vendor/dashboard"
+                        element={<VendorDashBoard />}
+                    />
+                    <Route
+                        path="/vendor/form"
+                        element={<ProductForm vendorId={user?.id} />}
+                    />
                     <Route path="/login" element={<Form type="login" />} />
                     <Route
                         path="/register"

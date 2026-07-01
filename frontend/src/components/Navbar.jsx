@@ -22,82 +22,100 @@ export default function Navbar() {
                     My<span>Site</span>
                 </div>
 
-              {user?.role ==="buyer" ? <div className="nav-links">
-                    <NavLink
-                        to={user.role ? "" : "/"}
-                        end
-                        style={{
-                            pointerEvents: !user ? "none" : "auto",
-                            opacity: !user ? 0.4 : 1,
-                            cursor: !user ? "not-allowed" : "pointer",
-                        }}
-                        onClick={(e) => {
-                            if (!user) {
-                                e.preventDefault();
-                            }
-                        }}
-                    >
-                        <span>Home</span>
-                    </NavLink>
-
-                    <NavLink
-                        to={!user ? "" : "/dashboard"}
-                        end
-                        style={{
-                            pointerEvents: !user ? "none" : "auto",
-                            opacity: !user ? 0.4 : 1,
-                            cursor: !user ? "not-allowed" : "pointer",
-                        }}
-                        onClick={(e) => {
-                            if (!user) {
-                                e.preventDefault();
-                            }
-                        }}
-                    >
-                        <span>Dashboard</span>
-                    </NavLink>
-                    <NavLink to="/profile" className="profile-link">
-                        Profile
-                    </NavLink>
-                    {user ? (
-                        <div className="nav-logout-wrapper">
-                            <LogoutBtn />
-                        </div>
-                    ) : (
-                        <NavLink to="/login">
-                            <span>Login</span>
+                {user?.role === "buyer" ? (
+                    <div className="nav-links">
+                        <NavLink
+                            to={user.role ? "" : "/"}
+                            end
+                            style={{
+                                pointerEvents: !user ? "none" : "auto",
+                                opacity: !user ? 0.4 : 1,
+                                cursor: !user ? "not-allowed" : "pointer",
+                            }}
+                            onClick={(e) => {
+                                if (!user) {
+                                    e.preventDefault();
+                                }
+                            }}
+                        >
+                            <span>Home</span>
                         </NavLink>
-                    )}
-                </div>
-              :  <div className="nav-links">
 
-                    <NavLink
-                        to={!user ? "" : "/vendor/dashboard"}
-                        end
-                        style={{
-                            pointerEvents: !user ? "none" : "auto",
-                            opacity: !user ? 0.4 : 1,
-                            cursor: !user ? "not-allowed" : "pointer",
-                        }}
-                        onClick={(e) => {
-                            if (!user) {
-                                e.preventDefault();
-                            }
-                        }}
-                    >
-                        <span>Dashboard</span>
-                    </NavLink>
-                    {user ? (
-                        <div className="nav-logout-wrapper">
-                            <LogoutBtn />
-                        </div>
-                    ) : (
-                        <NavLink to="/login">
-                            <span>Login</span>
+                        <NavLink
+                            to={!user ? "" : "/dashboard"}
+                            end
+                            style={{
+                                pointerEvents: !user ? "none" : "auto",
+                                opacity: !user ? 0.4 : 1,
+                                cursor: !user ? "not-allowed" : "pointer",
+                            }}
+                            onClick={(e) => {
+                                if (!user) {
+                                    e.preventDefault();
+                                }
+                            }}
+                        >
+                            <span>Dashboard</span>
                         </NavLink>
-                    )}
-                </div>
-}
+                        <NavLink to="/profile" className="profile-link">
+                            Profile
+                        </NavLink>
+                        {user ? (
+                            <div className="nav-logout-wrapper">
+                                <LogoutBtn />
+                            </div>
+                        ) : (
+                            <NavLink to="/login">
+                                <span>Login</span>
+                            </NavLink>
+                        )}
+                    </div>
+                ) : (
+                    <div className="nav-links">
+                        <NavLink
+                            to={!user ? "" : "/vendor/dashboard"}
+                            end
+                            style={{
+                                pointerEvents: !user ? "none" : "auto",
+                                opacity: !user ? 0.4 : 1,
+                                cursor: !user ? "not-allowed" : "pointer",
+                            }}
+                            onClick={(e) => {
+                                if (!user) {
+                                    e.preventDefault();
+                                }
+                            }}
+                        >
+                            <span>Dashboard</span>
+                        </NavLink>
+                        <NavLink
+                            to={!user ? "" : "/vendor/form"}
+                            end
+                            style={{
+                                pointerEvents: !user ? "none" : "auto",
+                                opacity: !user ? 0.4 : 1,
+                                cursor: !user ? "not-allowed" : "pointer",
+                            }}
+                            onClick={(e) => {
+                                if (!user) {
+                                    e.preventDefault();
+                                }
+                            }}
+                        >
+                            <span>Form</span>
+                        </NavLink>
+
+                        {user ? (
+                            <div className="nav-logout-wrapper">
+                                <LogoutBtn />
+                            </div>
+                        ) : (
+                            <NavLink to="/login">
+                                <span>Login</span>
+                            </NavLink>
+                        )}
+                    </div>
+                )}
             </div>
         </nav>
     );

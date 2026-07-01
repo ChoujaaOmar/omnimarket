@@ -15,7 +15,7 @@ export default function Notification() {
         id = "",
         message = "",
         type = "info",
-        position = "bottom-center",
+        position = "top-center",
         duration = 3500,
         key,
     } = auth.notification;

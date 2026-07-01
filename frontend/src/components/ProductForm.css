@@ -1,0 +1,91 @@
+.form-card-container {
+    background-color: var(--home-bg-card, #0f172a);
+    border: 1px solid var(--home-border-color, #334155);
+    border-radius: var(--home-radius, 12px);
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+    justify-self: center;
+    margin: 2rem auto;
+}
+
+.form-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: var(--home-text-main, #f8fafc);
+}
+
+.vendor-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--home-text-muted, #64748b);
+}
+
+.input-group input {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--home-border-color, #334155);
+    border-radius: 6px;
+    padding: 0.65rem 0.75rem;
+    color: var(--home-text-main, #f8fafc);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--home-success-color, #14b8a6);
+}
+
+.form-row-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.submit-product-btn {
+    background-color: var(--home-success-color, #14b8a6);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 0.5rem;
+}
+
+.submit-product-btn:hover {
+    opacity: 0.9;
+}
+
+.submit-product-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-error-alert {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid #ef4444;
+    color: #f87171;
+    padding: 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
