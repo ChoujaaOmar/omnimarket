@@ -94,13 +94,18 @@ export default function Cart() {
                         {products.map((item) => (
                             <div key={item.id} className="cart-item-row">
                                 <div className="cart-item-img-frame">
-                                    <img
-                                        src={
-                                            item.img ||
-                                            "https://via.placeholder.com/150"
-                                        }
-                                        alt={item.title}
-                                    />
+                                    {item.image_url ? (
+                                        <img
+                                            // src={product.image_url}
+                                            src={`http://localhost:3000${item.image_url}`}
+                                            alt={item.title}
+                                            className="product-display-img"
+                                        />
+                                    ) : (
+                                        <div className="product-image-placeholder">
+                                            <span>No Img</span>
+                                        </div>
+                                    )}
                                 </div>
 
                                 <div className="cart-item-details">

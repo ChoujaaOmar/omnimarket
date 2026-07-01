@@ -10,6 +10,7 @@ const imgUrls = require("../assets/imageFetch");
 
 const { hashFunc, compareFun } = require("../utils/hashFunc");
 const { json } = require("body-parser");
+const upload = require("../utils/multer");
 router.use(
     cors({
         origin: function (origin, callback) {
@@ -232,22 +233,92 @@ router.post("/api/vendor/login", async (req, res) => {
         });
     }
 });
-router.post("/api/vendor/addProduct", validating, async (req, res) => {
-    const { title, price, category, amount_available, vendor_id } = req.body;
-    const results = await postgres.query(
-        "INSERT INTO products (title, price, category, amount_available, vendor_id) VALUES ($1, $2, $3, $4, $5) RETURNING *;",
-        [title, price, category, amount_available, vendor_id],
-    );
-    console.log(
-        "from api/vendor/addProduct:results de rows:    ",
-        results.rows,
-    );
-    res.json({
-        message: "added successfully",
-        data: {
-            product: results.rows[0],
-        },
-    });
+// router.post("/api/vendor/addProduct", validating, async (req, res) => {
+//     const { title, price, category, amount_available, vendor_id } = req.body;
+//     const results = await postgres.query(
+//         "INSERT INTO products (title, price, category, amount_available, vendor_id) VALUES ($1, $2, $3, $4, $5) RETURNING *;",
+//         [title, price, category, amount_available, vendor_id],
+//     );
+//     console.log(
+//         "from api/vendor/addProduct:results de rows:    ",
+//         results.rows,
+//     );
+//     res.json({
+//         message: "added successfully",
+//         data: {
+//             product: results.rows[0],
+//         },
+//     });
+// });
+// 1. ADD PRODUCT ROUTE
+router.post("/api/vendor/addProduct", validating, upload.single("image"), async (req, res) => {
+    try {
+        // Text fields are extracted from req.body (parsed out by multer)
+        const { title, price, category, amount_available, vendor_id } = req.body;
+        
+        // Check if an image was uploaded. If yes, save its file path. If not, save null.
+        const image_url = req.file ? `/uploads/${req.file.filename}` : null;
+
+        // Make sure your database table has an 'image_url' column (VARCHAR/TEXT)
+        const results = await postgres.query(
+            "INSERT INTO products (title, price, category, amount_available, vendor_id, image_url) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *;",
+            [title, price, category, amount_available, vendor_id, image_url],
+        );
+
+        console.log("from api/vendor/addProduct: results.rows:", results.rows);
+
+        res.json({
+            message: "added successfully",
+            data: {
+                product: results.rows[0],
+            },
+        });
+    } catch (error) {
+        console.error("Error adding product:", error);
+        res.status(500).json({ message: "Internal server error" });
+    }
+});
+
+// 2. UPDATE PRODUCT ROUTE
+router.post("/api/vendor/updateProduct", validating, upload.single("image"), async (req, res) => {
+    try {
+        // CRITICAL FIX: In your React frontend, you appended fields directly to FormData 
+        // (e.g., dataToSend.append("id", product.id)). They are flat inside req.body, NOT inside req.body.product.
+        const { id, title, price, category, amount_available } = req.body;
+        
+        let results;
+
+        // Check if a new image was uploaded during the update
+        if (req.file) {
+            const new_image_url = `/uploads/${req.file.filename}`;
+            results = await postgres.query(
+                "UPDATE products SET title = $2, price = $3, category = $4, amount_available = $5, image_url = $6 WHERE id = $1 RETURNING *;",
+                [id, title, price, category, amount_available, new_image_url],
+            );
+        } else {
+            // If no new image was uploaded, update the text data and keep the old image string intact
+            results = await postgres.query(
+                "UPDATE products SET title = $2, price = $3, category = $4, amount_available = $5 WHERE id = $1 RETURNING *;",
+                [id, title, price, category, amount_available],
+            );
+        }
+
+        console.log("from api/vendor/updateProduct: results.rows:", results.rows);
+
+        if (results.rows.length === 0) {
+            return res.status(404).json({ message: "Product not found" });
+        }
+
+        res.json({
+            message: "updated successfully",
+            data: {
+                product: results.rows[0],
+            },
+        });
+    } catch (error) {
+        console.error("Error updating product:", error);
+        res.status(500).json({ message: "Internal server error", data: null });
+    }
 });
 router.post("/api/vendor/deleteProduct", validating, async (req, res) => {
     try {
@@ -269,28 +340,28 @@ router.post("/api/vendor/deleteProduct", validating, async (req, res) => {
         res.status(500).json({ message: "Internal server error", data: null });
     }
 });
-router.post("/api/vendor/updateProduct", validating, async (req, res) => {
-    try {
-        const { id, title, price, category, amount_available } = req.body.product;
-        const results = await postgres.query(
-            "UPDATE products SET title = $2, price = $3, category = $4, amount_available = $5 WHERE id = $1 RETURNING *;",
-            [id, title, price, category, amount_available],
-        );
-        console.log(
-            "from api/vendor/updateProduct:results de rows:    ",
-            results.rows,
-        );
-        res.json({
-            message: "updated successfully",
-            data: {
-                product: results.rows[0],
-            },
-        });
-    } catch (error) {
-        console.error("Error updating product:", error);
-        res.status(500).json({ message: "Internal server error", data: null });
-    }
-});
+// router.post("/api/vendor/updateProduct", validating, async (req, res) => {
+//     try {
+//         const { id, title, price, category, amount_available } = req.body.product;
+//         const results = await postgres.query(
+//             "UPDATE products SET title = $2, price = $3, category = $4, amount_available = $5 WHERE id = $1 RETURNING *;",
+//             [id, title, price, category, amount_available],
+//         );
+//         console.log(
+//             "from api/vendor/updateProduct:results de rows:    ",
+//             results.rows,
+//         );
+//         res.json({
+//             message: "updated successfully",
+//             data: {
+//                 product: results.rows[0],
+//             },
+//         });
+//     } catch (error) {
+//         console.error("Error updating product:", error);
+//         res.status(500).json({ message: "Internal server error", data: null });
+//     }
+// });
 
 router.get("/api/cart", validating, async (req, res) => {
     const results = await postgres.query(
@@ -298,10 +369,10 @@ router.get("/api/cart", validating, async (req, res) => {
     );
     const cart = req.session.cart;
     // const carts = results.rows.;
-    const products = results.rows.map((row, index) => {
-        return { ...row, img: imgUrls[index % imgUrls.length] };
-    });
-
+    // const products = results.rows.map((row, index) => {
+    //     return { ...row, img: imgUrls[index % imgUrls.length] };
+    // });
+    const products = results.rows
     const carts = products.filter((r) => cart.includes(r.id));
 
     res.json({
@@ -348,11 +419,12 @@ router.get("/api/products", validating, async (req, res) => {
         );
 
         // 4. Map through the rows and assign image paths exactly as you did before
-        const products = results.rows.map((row, index) => {
-            // Important: offset + index ensures your image cycling doesn't reset on every page load
-            const globalIndex = offset + index;
-            return { ...row, img: imgUrls[globalIndex % imgUrls.length] };
-        });
+        // const products = results.rows.map((row, index) => {
+        //     // Important: offset + index ensures your image cycling doesn't reset on every page load
+        //     const globalIndex = offset + index;
+        //     return { ...row, img: imgUrls[globalIndex % imgUrls.length] };
+        // });
+        const products = results.rows
 
         // 5. Respond matching the clean data structure your frontend Grid expects
         res.json({

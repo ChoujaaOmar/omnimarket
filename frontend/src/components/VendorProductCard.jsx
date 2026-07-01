@@ -33,7 +33,8 @@ const navigate = useNavigate();
                 <div className="product-image-wrapper">
                     {product.image_url ? (
                         <img
-                            src={product.image_url}
+                            // src={product.image_url}
+                            src={`http://localhost:3000${product.image_url}`}
                             alt={product.title}
                             className="product-display-img"
                         />
@@ -41,6 +42,7 @@ const navigate = useNavigate();
                         <div className="product-image-placeholder">
                             <span>No Img</span>
                         </div>
+                       
                     )}
                 </div>
 

@@ -3,32 +3,63 @@ import "./ProductForm.css";
 import api from "../Api";
 import { useAuth } from "../context/AuthContext";
 import { useLocation } from "react-router-dom";
+
 export default function ProductForm({ vendorId, onProductAdded }) {
     const { setProducts, setNotification, products } = useAuth();
     const [loading, setLoading] = useState(false);
     const location = useLocation();
     const passedProduct = location.state?.product;
+
     const initialFormData = passedProduct ?? {
         title: "",
         price: "",
         category: "",
         amount_available: "",
     };
+
     const [formData, setFormData] = useState(initialFormData);
+    // 1. Add a separate piece of state to hold the selected image file
+    const [imageFile, setImageFile] = useState(null);
+
     const handleUpdate = async (e, product) => {
         e.preventDefault();
-
         setLoading(true);
+
         try {
+            // If you intend to update images as well, use FormData here too
+            // Inside ProductForm.jsx -> handleSubmit / handleUpdate:
+
+            const dataToSend = new FormData();
+            // 1. Append text fields FIRST
+            dataToSend.append("title", formData.title);
+            dataToSend.append("price", parseFloat(formData.price));
+            dataToSend.append("category", formData.category);
+            dataToSend.append(
+                "amount_available",
+                parseInt(formData.amount_available, 10),
+            );
+            dataToSend.append("vendor_id", vendorId);
+
+            // 2. Append the file LAST
+            if (imageFile) {
+                dataToSend.append("image", imageFile);
+            }
+
             const { message, data } = await api.post(
                 "/api/vendor/updateProduct",
-                { product },
+                dataToSend,
             );
 
             console.log("Product updated successfully:", message, data);
             setProducts(
                 products.map((p) =>
-                    p.id === product.id ? { ...p, ...product } : p,
+                    p.id === product.id
+                        ? {
+                              ...p,
+                              ...product,
+                              image: data.product?.image || p.image,
+                          }
+                        : p,
                 ),
             );
             setNotification({
@@ -42,6 +73,8 @@ export default function ProductForm({ vendorId, onProductAdded }) {
                 type: "error",
                 message: error.message || "Failed to update product.",
             });
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -53,11 +86,17 @@ export default function ProductForm({ vendorId, onProductAdded }) {
         }));
     };
 
+    // 2. Handle file selection changes
+    const handleFileChange = (e) => {
+        if (e.target.files && e.target.files[0]) {
+            setImageFile(e.target.files[0]);
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
-
         setLoading(true);
-        // Basic validation matching database non-negative constraint
+
         if (Number(formData.amount_available) < 0) {
             setNotification({
                 type: "error",
@@ -68,21 +107,44 @@ export default function ProductForm({ vendorId, onProductAdded }) {
         }
 
         try {
-            const { message, data } = await api.post("/api/vendor/addProduct", {
-                ...formData,
-                price: parseFloat(formData.price),
-                amount_available: parseInt(formData.amount_available, 10),
-                vendor_id: vendorId,
-            });
-            // Reset form fields on success
+            // 3. Construct FormData object instead of a basic JSON object
+            // Inside ProductForm.jsx -> handleSubmit / handleUpdate:
+
+            const dataToSend = new FormData();
+            // 1. Append text fields FIRST
+            dataToSend.append("title", formData.title);
+            dataToSend.append("price", parseFloat(formData.price));
+            dataToSend.append("category", formData.category);
+            dataToSend.append(
+                "amount_available",
+                parseInt(formData.amount_available, 10),
+            );
+            dataToSend.append("vendor_id", vendorId);
+
+            // 2. Append the file LAST
+            if (imageFile) {
+                dataToSend.append("image", imageFile);
+            }
+
+            // 4. Pass the dataToSend object directly into your axios/fetch instance
+            const { message, data } = await api.post(
+                "/api/vendor/addProduct",
+                dataToSend,
+            );
+
+            // Reset form fields and file input on success
             setFormData({
                 title: "",
                 price: "",
                 category: "",
                 amount_available: "",
             });
+            setImageFile(null);
+            // Clear file element text
+            document.getElementById("image").value = "";
+
             console.log("Product added successfully:", message, data);
-            // Callback to refresh the parent products list array automatically
+
             if (onProductAdded) onProductAdded(data.product);
             setProducts([...products, data.product]);
             setNotification({
@@ -101,9 +163,18 @@ export default function ProductForm({ vendorId, onProductAdded }) {
 
     return (
         <div className="form-card-container">
-            <h2 className="form-title">List New Product</h2>
+            <h2 className="form-title">
+                {passedProduct ? "Edit Product" : "List New Product"}
+            </h2>
 
-            <form className="vendor-product-form">
+            <form
+                className="vendor-product-form"
+                onSubmit={
+                    passedProduct
+                        ? (e) => handleUpdate(e, formData)
+                        : handleSubmit
+                }
+            >
                 <div className="input-group">
                     <label htmlFor="title">Product Title</label>
                     <input
@@ -163,29 +234,31 @@ export default function ProductForm({ vendorId, onProductAdded }) {
                     />
                 </div>
 
-                {passedProduct ? (
-                    <button
-                        onClick={(e) => handleUpdate(e, formData)}
-                        type="submit"
-                        disabled={loading}
-                        className="submit-product-btn"
-                    >
-                        {loading
-                            ? "Updating Product..."
-                            : "Update Product Listing"}
-                    </button>
-                ) : (
-                    <button
-                        onClick={handleSubmit}
-                        type="submit"
-                        disabled={loading}
-                        className="submit-product-btn"
-                    >
-                        {loading
-                            ? "Adding Product..."
-                            : "Publish Product Listing"}
-                    </button>
-                )}
+                {/* 5. Added Image Upload Field input */}
+                <div className="input-group">
+                    <label htmlFor="image">Product Image</label>
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                    />
+                </div>
+
+                <button
+                    type="submit"
+                    disabled={loading}
+                    className="submit-product-btn"
+                >
+                    {loading
+                        ? passedProduct
+                            ? "Updating..."
+                            : "Adding..."
+                        : passedProduct
+                          ? "Update Product Listing"
+                          : "Publish Product Listing"}
+                </button>
             </form>
         </div>
     );
