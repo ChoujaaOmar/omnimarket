@@ -16,7 +16,7 @@ function getImageUrls(directoryPath) {
             ".gif",
             ".webp",
             ".svg",
-            ".avif"
+            ".avif",
         ];
 
         // Read all files in the given directory
