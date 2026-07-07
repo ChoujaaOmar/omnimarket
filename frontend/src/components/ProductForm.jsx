@@ -3,7 +3,6 @@ import "./ProductForm.css";
 import api from "../Api";
 import { useAuth } from "../context/AuthContext";
 import { useLocation } from "react-router-dom";
-
 export default function ProductForm({ vendorId, onProductAdded }) {
     const { setProducts, setNotification, products } = useAuth();
     const [loading, setLoading] = useState(false);
@@ -15,11 +14,13 @@ export default function ProductForm({ vendorId, onProductAdded }) {
         price: "",
         category: "",
         amount_available: "",
+        id: "",
     };
+    const initialFilename = passedProduct?.image_url ?? null;
 
     const [formData, setFormData] = useState(initialFormData);
     // 1. Add a separate piece of state to hold the selected image file
-    const [imageFile, setImageFile] = useState(null);
+    const [imageFile, setImageFile] = useState(initialFilename);
 
     const handleUpdate = async (e, product) => {
         e.preventDefault();
@@ -32,6 +33,7 @@ export default function ProductForm({ vendorId, onProductAdded }) {
             const dataToSend = new FormData();
             // 1. Append text fields FIRST
             dataToSend.append("title", formData.title);
+            dataToSend.append("id", formData.id);
             dataToSend.append("price", parseFloat(formData.price));
             dataToSend.append("category", formData.category);
             dataToSend.append(
@@ -49,29 +51,37 @@ export default function ProductForm({ vendorId, onProductAdded }) {
                 "/api/vendor/updateProduct",
                 dataToSend,
             );
+            if (data?.product) {
+                console.log(
+                    "Product updated successfully:",
+                    message,
+                    data.product,
+                );
+                setProducts(
+                    products.map((p) => {
+                        return p.id === data.product.id
+                            ? {
+                                  ...p,
+                                  ...data.product,
+                              }
+                            : p;
+                    }),
+                );
 
-            console.log("Product updated successfully:", message, data);
-            setProducts(
-                products.map((p) =>
-                    p.id === product.id
-                        ? {
-                              ...p,
-                              ...product,
-                              image: data.product?.image || p.image,
-                          }
-                        : p,
-                ),
-            );
-            setNotification({
-                type: "success",
-                message: message || "Product updated successfully!",
-                position: "top-center",
-            });
+                setNotification({
+                    type: "success",
+                    message: message || "Product updated successfully!",
+                    position: "top-center",
+                });
+            } else {
+                throw new Error(message);
+            }
         } catch (error) {
             console.error("Error updating product:", error);
             setNotification({
                 type: "error",
                 message: error.message || "Failed to update product.",
+                key: Date.now(),
             });
         } finally {
             setLoading(false);
@@ -89,10 +99,10 @@ export default function ProductForm({ vendorId, onProductAdded }) {
     // 2. Handle file selection changes
     const handleFileChange = (e) => {
         if (e.target.files && e.target.files[0]) {
+            console.log("file name : ", e.target.files);
             setImageFile(e.target.files[0]);
         }
     };
-
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);

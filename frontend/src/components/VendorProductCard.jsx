@@ -4,7 +4,7 @@ import api from "../Api";
 import { useNavigate } from "react-router-dom";
 export default function VendorProductCard({ product }) {
     const { products, setProducts, setNotification } = useAuth();
-const navigate = useNavigate();
+    const navigate = useNavigate();
     const handleDelete = async (productId) => {
         try {
             const { message, data } = await api.post(
@@ -31,9 +31,11 @@ const navigate = useNavigate();
             {/* ROW 1: Image and Metadata Inline */}
             <div className="card-top-row">
                 <div className="product-image-wrapper">
+                    {/* {console.log("from the product shit ", product)} */}
                     {product.image_url ? (
                         <img
                             // src={product.image_url}
+
                             src={`http://localhost:3000${product.image_url}`}
                             alt={product.title}
                             className="product-display-img"
@@ -42,7 +44,6 @@ const navigate = useNavigate();
                         <div className="product-image-placeholder">
                             <span>No Img</span>
                         </div>
-                       
                     )}
                 </div>
 
