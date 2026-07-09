@@ -6,12 +6,12 @@ import VendorProductCard from "./VendorProductCard";
 import { useNavigate } from "react-router-dom";
 export default function VendorDashboard() {
     const { user, products, getStorage } = useAuth();
-const navigate = useNavigate();
+    const navigate = useNavigate();
 
     function getFrom() {
-
         navigate("/vendor/form");
     }
+    
 
     return (
         <>
@@ -67,8 +67,13 @@ const navigate = useNavigate();
                                             product={product}
                                         />
                                     ))}
-                                    <button className="vendor-dashboard-product-card addProduct-btn" onClick={getFrom}>
-                                     <span className="addProduct-icon">+</span>
+                                    <button
+                                        className="vendor-dashboard-product-card addProduct-btn"
+                                        onClick={getFrom}
+                                    >
+                                        <span className="addProduct-icon">
+                                            +
+                                        </span>
                                     </button>
                                 </div>
                             )}

@@ -39,8 +39,13 @@ export default function Card({ product, index }) {
             >
                 {/* Hidden loading hook */}
                 <img
-                    src={product.img || "https://via.placeholder.com/300"}
-                    alt=""
+                    src={
+                        product.image
+                            ? // ? `http://localhost:3000${product.image}`
+                              "http://localhost:3000/uploads/choujaa_omar.avif"
+                            : "https://via.placeholder.com/300"
+                    }
+                    alt={product.title || "Product Image"}
                     style={{ display: "none" }}
                     onLoad={() => setIsFullyLoaded(true)}
                     onError={() => setIsFullyLoaded(true)}
@@ -63,13 +68,27 @@ export default function Card({ product, index }) {
                 {/* ROW 1: Image & Metadata Side-by-Side inline */}
                 <div className="card-top-row">
                     <div className="product-image-wrapper">
-                        <img
+                        {/* <img
                             src={
-                                product.img || "https://via.placeholder.com/300"
+                                product.image
+                                    ? `http://localhost:3000${product.image}`
+                                    : "https://via.placeholder.com/300"
                             }
                             alt={product.title}
                             className="product-display-img"
-                        />
+                        /> */}
+                        {product.image ? (
+                            <img
+                                // src={product.image}
+                                src={`http://localhost:3000/uploads/${product.image}`}
+                                alt={product.title}
+                                className="product-display-img"
+                            />
+                        ) : (
+                            <div className="product-image-placeholder">
+                                <span>No Img</span>
+                            </div>
+                        )}
                     </div>
 
                     <div className="product-meta-inline">
@@ -83,16 +102,14 @@ export default function Card({ product, index }) {
                         </h3>
                         {/* NEW DESCRIPTION ELEMENT */}
                         <p className="product-description">
-                            {product.description !== " "|| "No description provided."}
+                            {product.description ||  "No description provided."}
                         </p>
                     </div>
                 </div>
 
                 {/* ROW 2: Price Positioned Right Beneath the Image block */}
                 <div className="card-middle-row">
-                    <h3>
-                        ${parseFloat(product.price).toFixed(2)}
-                    </h3>
+                    <h3>${parseFloat(product.price).toFixed(2)}</h3>
                 </div>
 
                 {/* ROW 3: Purchase Action Strip at the bottom */}
