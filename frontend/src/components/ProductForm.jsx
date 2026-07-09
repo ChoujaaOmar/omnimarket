@@ -3,6 +3,7 @@ import "./ProductForm.css";
 import api from "../Api";
 import { useAuth } from "../context/AuthContext";
 import { useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 export default function ProductForm({ vendorId, onProductAdded }) {
     const { setProducts, setNotification, products } = useAuth();
     const [loading, setLoading] = useState(false);
@@ -15,13 +16,14 @@ export default function ProductForm({ vendorId, onProductAdded }) {
         category: "",
         amount_available: "",
         id: "",
+        description: "",
     };
     const initialFilename = passedProduct?.image_url ?? null;
 
     const [formData, setFormData] = useState(initialFormData);
     // 1. Add a separate piece of state to hold the selected image file
     const [imageFile, setImageFile] = useState(initialFilename);
-
+    const navigate = useNavigate();
     const handleUpdate = async (e, product) => {
         e.preventDefault();
         setLoading(true);
@@ -33,6 +35,7 @@ export default function ProductForm({ vendorId, onProductAdded }) {
             const dataToSend = new FormData();
             // 1. Append text fields FIRST
             dataToSend.append("title", formData.title);
+            dataToSend.append("description", formData.description);
             dataToSend.append("id", formData.id);
             dataToSend.append("price", parseFloat(formData.price));
             dataToSend.append("category", formData.category);
@@ -73,6 +76,7 @@ export default function ProductForm({ vendorId, onProductAdded }) {
                     message: message || "Product updated successfully!",
                     position: "top-center",
                 });
+                navigate("/vendor/dashboard");
             } else {
                 throw new Error(message);
             }
@@ -123,6 +127,7 @@ export default function ProductForm({ vendorId, onProductAdded }) {
             const dataToSend = new FormData();
             // 1. Append text fields FIRST
             dataToSend.append("title", formData.title);
+            dataToSend.append("description", formData.description);
             dataToSend.append("price", parseFloat(formData.price));
             dataToSend.append("category", formData.category);
             dataToSend.append(
@@ -161,6 +166,7 @@ export default function ProductForm({ vendorId, onProductAdded }) {
                 type: "success",
                 message: message || "Product added successfully!",
             });
+            navigate("/vendor/dashboard");
         } catch (err) {
             setNotification({
                 type: "error",
@@ -195,6 +201,18 @@ export default function ProductForm({ vendorId, onProductAdded }) {
                         required
                         placeholder="e.g. Mechanical Keyboard (Blue Switches)"
                         value={formData.title}
+                        onChange={handleChange}
+                    />
+                </div>
+                <div className="input-group">
+                    <label htmlFor="description">Product Description</label>
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        maxLength="300"
+                        placeholder="Add a description if you want."
+                        value={formData.description}
                         onChange={handleChange}
                     />
                 </div>

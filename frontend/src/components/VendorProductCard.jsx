@@ -32,11 +32,11 @@ export default function VendorProductCard({ product }) {
             <div className="card-top-row">
                 <div className="product-image-wrapper">
                     {/* {console.log("from the product shit ", product)} */}
-                    {product.image_url ? (
+                    {product.image ? (
                         <img
-                            // src={product.image_url}
+                            // src={product.image}
 
-                            src={`http://localhost:3000${product.image_url}`}
+                            src={`http://localhost:3000/uploads/${product.image}`}
                             alt={product.title}
                             className="product-display-img"
                         />

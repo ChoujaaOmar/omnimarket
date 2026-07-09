@@ -7,7 +7,6 @@ import { useEffect } from "react";
 
 export default function Cart() {
     const { user, setCart, setNotification, products, cart,setProducts } = useAuth();
-    console.log(products);
     const totalPrice = products.reduce(
         (acc, item) => acc + parseFloat(item.price || 0),
         0,
@@ -94,10 +93,10 @@ export default function Cart() {
                         {products.map((item) => (
                             <div key={item.id} className="cart-item-row">
                                 <div className="cart-item-img-frame">
-                                    {item.image_url ? (
+                                    {item.image ? (
                                         <img
-                                            // src={product.image_url}
-                                            src={`http://localhost:3000${item.image_url}`}
+                                            // src={product.image}
+                                            src={`http://localhost:3000/uploads/${item.image}`}
                                             alt={item.title}
                                             className="product-display-img"
                                         />

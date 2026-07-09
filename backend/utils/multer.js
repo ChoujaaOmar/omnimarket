@@ -1,6 +1,6 @@
 const multer = require("multer");
 const path = require("path");
-
+const fs = require("fs").promises;
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, "uploads/");
@@ -32,4 +32,14 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage: storage });
 
-module.exports = upload;
+const deleteImage = async (imageName) => {
+    try {
+        const imgpath = path.join(__dirname, "..", "uploads", imageName);
+        await fs.unlink(imgpath);
+        return true;
+    } catch (err) {
+        return false;
+    }
+};
+
+module.exports = { upload, deleteImage };
