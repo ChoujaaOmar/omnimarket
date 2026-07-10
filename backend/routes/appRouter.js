@@ -2,15 +2,18 @@ const express = require("express");
 const cors = require("cors");
 const { User, session } = require("../databases/mongo");
 const router = express.Router();
-const passport = require("../authentication/passport");
+// const passport = require("../authentication/passport");
 const postgres = require("../databases/pg");
-const jwt = require("../authentication/jwt");
-const { validating } = require("../utils/middlewares");
-const imgUrls = require("../assets/imageFetch");
+// const jwt = require("../authentication/jwt");
+// const { validating } = require("../utils/middlewares");
 const fs = require("fs");
-const { hashFunc, compareFun } = require("../utils/hashFunc");
+// const { hashFunc, compareFun } = require("../utils/hashFunc");
 const { json } = require("body-parser");
-const { upload, deleteImage } = require("../utils/multer");
+// const { upload, deleteImage } = require("../utils/multer");
+const buyerRouter = require("./buyer");
+const vendorRouter = require("./vendor");
+const cartRouter = require("./cart");
+const productsRouter = require("./products");
 router.use(
     cors({
         origin: function (origin, callback) {
@@ -22,88 +25,12 @@ router.use(
 router.use(express.json());
 router.use(express.urlencoded({ extended: true }));
 router.use(session);
+router.use("/api/buyer/", buyerRouter);
+router.use("/api/vendor/", vendorRouter);
+router.use("/api/cart/", cartRouter);
+router.use("/api/products/", productsRouter);
 
-router.post("/api/buyer/register", async (req, res) => {
-    const { password, email, username } = req.body;
-    let user = {};
-    try {
-        const users = await User.find({
-            $or: [{ username: username }, { email: email }],
-        });
-        if (users.length === 0) {
-            const newUser = new User({ username, email });
-            user = await User.register(newUser, password);
-            req.session.cart = [];
-            req.session.token = jwt.token(
-                user.id,
-                user.username,
-                user.role,
-                user.email,
 
-                user.id,
-            );
-            return res.json({
-                message: "Registered successfully",
-                data: {
-                    user: {
-                        email: user.email,
-                        username: user.username,
-                        role: user.role,
-                    },
-                    cart: [],
-                },
-            });
-        } else if (users.length > 1) {
-            return res.json({
-                message: "the username and the email already exist",
-            });
-        }
-        const takenField = users[0].email === email ? "email" : "username";
-        return res.json({ message: `the ${takenField} exist` });
-    } catch (err) {
-        return res.json({ message: "error " + err.message });
-    }
-});
-router.post(
-    "/api/buyer/login",
-    passport.authenticate("local", {
-        failureRedirect: "/api/error",
-        session: false,
-    }),
-    async (req, res) => {
-        const { username } = req.body;
-        const user = await User.findOne({ username }).exec();
-        req.session.token = jwt.token(
-            user.id,
-            user.username,
-            user.role,
-            user.email,
-            user.id,
-        );
-        const countResult = await postgres.query(
-            "SELECT * FROM products WHERE amount_available > 0",
-        );
-
-        const ca = countResult.rows.map((r) => r.id);
-        const car = user.cart.filter((c) => ca.includes(c));
-        const re = await User.findOneAndUpdate(
-            { username },
-            { $set: { cart: car } },
-        );
-        req.session.cart = car;
-        await res.json({
-            message: "seccussfully login!",
-            data: {
-                user: {
-                    email: user.email,
-                    username: user.username,
-                    role: user.role,
-                },
-                cart: req.session.cart,
-            },
-        });
-    },
-);
 router.post("/api/purchase", async (req, res) => {
     const { id: productIds, u: username } = req.query;
     let cart = req.session.cart;
@@ -163,236 +90,6 @@ router.post("/api/purchase", async (req, res) => {
         }
     }
 });
-router.post("/api/vendor/register", async (req, res) => {
-    const { username, email, password, role } = req.body;
-
-    const hash = await hashFunc(password);
-    const results = await postgres.query(
-        `
-            INSERT INTO vendors (username, email, hash)
-            VALUES ($1, $2, $3)
-            RETURNING id, username, email;
-        `,
-        [username, email, hash],
-    );
-
-    res.json({
-        message: "seccufully registered!",
-        data: {
-            user: { ...results.rows[0], role: "vendor" },
-            cart: [],
-            products: [],
-        },
-    });
-});
-router.post("/api/vendor/login", async (req, res) => {
-    const { username, password, role } = req.body;
-    const results = await postgres.query(
-        `
-        SELECT username, email, id, role, hash FROM vendors 
-        WHERE username = $1
-        LIMIT 1;
-        `,
-        [username],
-    );
-
-    if (results.rows.length === 0) {
-        res.redirect("/api/error");
-    } else {
-        const { hash, ...user } = results.rows[0];
-        const f = await compareFun(password, hash);
-        if (!f) {
-            return res.json({
-                message: "Invalid!",
-                data: {
-                    user: null,
-                    cart: null,
-                },
-            });
-        }
-        const products = await postgres.query(
-            `
-        SELECT * FROM products 
-        WHERE vendor_id = $1
-        `,
-            [results.rows[0].id],
-        );
-        req.session.token = jwt.token(
-            results.rows[0].id,
-            results.rows[0].username,
-            "vendor",
-            results.rows[0].email,
-            results.rows[0].id,
-        );
-        res.json({
-            message: "seccussfully login!",
-            data: {
-                user: user,
-                cart: [],
-                products: products.rows,
-            },
-        });
-    }
-});
-
-router.post(
-    "/api/vendor/addProduct",
-    validating,
-    upload.single("image"),
-    async (req, res) => {
-        try {
-            // Text fields are extracted from req.body (parsed out by multer)
-            const {
-                title,
-                price,
-                category,
-                amount_available,
-                vendor_id,
-                description = "",
-            } = req.body;
-
-            // Check if an image was uploaded. If yes, save its file path. If not, save null.
-            const image = req.file ? `${req.file.filename}` : null;
-            // Make sure your database table has an 'image' column (VARCHAR/TEXT)
-            const results = await postgres.query(
-                "INSERT INTO products (title, price, category, amount_available, vendor_id,description, image) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *;",
-                [
-                    title,
-                    price,
-                    category,
-                    amount_available,
-                    vendor_id,
-                    description,
-                    image,
-                ],
-            );
-
-            res.json({
-                message: "added successfully",
-                data: {
-                    product: results.rows[0],
-                },
-            });
-        } catch (error) {
-            console.error("Error adding product:", error);
-            res.status(500).json({ message: "Internal server error" });
-        }
-    },
-);
-
-// 2. UPDATE PRODUCT ROUTE
-router.post(
-    "/api/vendor/updateProduct",
-    validating,
-    upload.single("image"),
-    async (req, res) => {
-        try {
-            // CRITICAL FIX: In your React frontend, you appended fields directly to FormData
-            // (e.g., dataToSend.append("id", product.id)). They are flat inside req.body, NOT inside req.body.product.
-            const {
-                id,
-                title,
-                price,
-                category,
-                amount_available,
-                image = "",
-                description = "",
-            } = req.body;
-            let results;
-
-            // Check if a new image was uploaded during the update
-            if (req.file && req.file.filename) {
-                const new_image = req.file.filename;
-                const oldImage = await postgres.query(
-                    "SELECT image FROM products WHERE  id = $1 ",
-                    [id],
-                );
-                const isDeleted = await deleteImage(oldImage.rows[0].image);
-                if (isDeleted) {
-                    results = await postgres.query(
-                        "UPDATE products SET title = $2, price = $3, category = $4, amount_available = $5, description= $6, image = $7 WHERE id = $1 RETURNING *;",
-                        [
-                            id,
-                            title,
-                            price,
-                            category,
-                            amount_available,
-                            description,
-                            new_image,
-                        ],
-                    );
-                } else {
-                    throw new Error("can't delete the old image");
-                }
-            } else {
-                // If no new image was uploaded, update the text data and keep the old image string intact
-                results = await postgres.query(
-                    "UPDATE products SET title = $2, price = $3, category = $4, amount_available = $5,  description = $6 WHERE id = $1 RETURNING *;",
-                    [id, title, price, category, amount_available, description],
-                );
-            }
-
-            if (results.rows.length === 0) {
-                return res.json({ message: "Product not found", data: null });
-            }
-
-            res.json({
-                message: "updated successfully",
-                data: {
-                    product: results.rows[0],
-                },
-            });
-        } catch (error) {
-            console.error("Error updating product:", error);
-            res.json({
-                message: error.message || "Internal server error",
-                data: null,
-            });
-        }
-    },
-);
-router.post("/api/vendor/deleteProduct", validating, async (req, res) => {
-    try {
-        const deleteQuery = `DELETE FROM products WHERE id = $1 RETURNING *;`;
-        const deleteRes = await postgres.query(deleteQuery, [req.body.id]);
-
-        const img = deleteRes.rows[0].image;
-        if (img) {
-            const isdeleted = await deleteImage(img);
-        }
-        res.json({
-            message: "deleted successfully",
-            data: {
-                product: deleteRes.rows[0],
-            },
-        });
-    } catch (error) {
-        console.error("Error deleting product:", error);
-        res.status(500).json({ message: "Internal server error", data: null });
-    }
-});
-
-router.get("/api/cart", validating, async (req, res) => {
-    const results = await postgres.query(
-        "SELECT * FROM products WHERE amount_available > 0",
-    );
-    const cart = req.session.cart;
-    // const carts = results.rows.;
-    // const products = results.rows.map((row, index) => {
-    //     return { ...row, img: imgUrls[index % imgUrls.length] };
-    // });
-    const products = results.rows;
-    const carts = products.filter((r) => cart.includes(r.id));
-    // cart = carts.filter((r) => products.some((p) => p.id === r));
-    res.json({
-        message: "done",
-        data: {
-            cart: cart,
-            products: carts,
-        },
-    });
-});
-
 router.post("/api/logout", async (req, res) => {
     const { username } = req.body;
     const cart = req.session.cart;
@@ -405,73 +102,12 @@ router.post("/api/logout", async (req, res) => {
 
     res.json({ message: "done logout it" });
 });
-router.get("/api/products", validating, async (req, res) => {
-    try {
-        // 1. Grab query parameters and set defaults (fallback to page 1, limit 10)
-        const page = parseInt(req.query.page) || 1;
-        const limit = parseInt(req.query.limit) || 10;
-
-        // Calculate the starting offset point for SQL
-        const offset = (page - 1) * limit;
-
-        // 2. Get the total count of products in your database for frontend math
-        const countResult = await postgres.query(
-            "SELECT COUNT(*) FROM products WHERE amount_available > 0",
-        );
-        const totalProducts = parseInt(countResult.rows[0].count);
-        const totalPages = Math.ceil(totalProducts / limit);
-
-        // 3. Fetch ONLY the sliced chunk of products using LIMIT and OFFSET
-        const results = await postgres.query(
-            "SELECT * FROM products  WHERE amount_available > 0 ORDER BY id LIMIT $1 OFFSET $2",
-            [limit, offset],
-        );
-
-        // 4. Map through the rows and assign image paths exactly as you did before
-        // const products = results.rows.map((row, index) => {
-        //     // Important: offset + index ensures your image cycling doesn't reset on every page load
-        //     const globalIndex = offset + index;
-        //     return { ...row, img: imgUrls[globalIndex % imgUrls.length] };
-        // });
-        const products = results.rows;
-
-        // 5. Respond matching the clean data structure your frontend Grid expects
-        res.json({
-            message: "done",
-            data: {
-                cart: req.session.cart || [],
-                products: products || [],
-                pagination: {
-                    currentPage: page,
-                    totalPages: totalPages,
-                    totalProducts: totalProducts,
-                },
-            },
-        });
-    } catch (error) {
-        res.status(500).json({ message: "Internal server error", data: null });
-    }
-});
-router.post("/api/cart/:act", validating, async (req, res) => {
-    const { act } = req.params;
-    const { productId, username } = req.body;
-    let cart = req.session.cart || [];
-
-    if (act === "add") {
-        if (!cart.includes(productId)) cart.push(productId);
-    } else if (act === "remove") {
-        cart = cart.filter((id) => id !== productId);
-    }
-    req.session.cart = cart;
-    res.json({
-        message: `${act.toUpperCase()} | `,
-        data: { cart: req.session.cart },
-    });
-});
-
 router.get("/api/error", (req, res) => {
     res.json({ message: " it is invalide", data: { user: null, cart: [] } });
 });
+
+
+
 router.use((err, req, res, next) => {
     res.json({ message: err.message, data: { user: null, cart: [] } });
 });
