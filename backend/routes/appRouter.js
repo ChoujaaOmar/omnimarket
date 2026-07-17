@@ -76,11 +76,9 @@ router.post(
                 const results = await postgres.query(queryText, [
                     parseInt(productIds),
                 ]);
-
                 req.session.cart = cart.filter(
                     (c) => c !== parseInt(productIds),
                 );
-                
                 const result = await User.findOneAndUpdate(
                     { username },
                     { $set: { cart: req.session.cart } },
