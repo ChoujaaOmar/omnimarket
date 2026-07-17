@@ -1,13 +1,12 @@
 const express = require("express");
 const router = express.Router();
-// const cors = require("cors");
-// const { User, session } = require("../databases/mongo");
-// const passport = require("../authentication/passport");
+
+
 const postgres = require("../databases/pg");
 const jwt = require("../authentication/jwt");
 const { validating } = require("../utils/middlewares");
-// const imgUrls = require("../assets/imageFetch");
-// const fs = require("fs");
+
+
 const { hashFunc, compareFun } = require("../utils/hashFunc");
 // const { json } = require("body-parser");
 const { upload, deleteImage } = require("../utils/multer");
