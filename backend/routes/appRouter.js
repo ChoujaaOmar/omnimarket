@@ -80,6 +80,7 @@ router.post(
                 req.session.cart = cart.filter(
                     (c) => c !== parseInt(productIds),
                 );
+                
                 const result = await User.findOneAndUpdate(
                     { username },
                     { $set: { cart: req.session.cart } },
